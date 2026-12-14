@@ -59,7 +59,8 @@ public class Dijkstra2 {
             if (current.distance != distance[current.vertex]) continue;
 
             for (Edge edge : graph.get(current.vertex)) {
-                long next = Math.addExact(current.distance, edge.weight);
+                if (current.distance > Long.MAX_VALUE - edge.weight) continue;
+                long next = current.distance + edge.weight;
                 if (!reachable[edge.to] || next < distance[edge.to]) {
                     distance[edge.to] = next;
                     reachable[edge.to] = true;
