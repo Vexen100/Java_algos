@@ -16,16 +16,13 @@ public class Kruskal3 {
     }
 
     private static class DSU {
-        int[] parent;
-        int[] size;
+        private final int[] parent;
+        private final byte[] rank;
 
         DSU(int n) {
             parent = new int[n];
-            size = new int[n];
-            for (int i = 0; i < n; i++) {
-                parent[i] = i;
-                size[i] = 1;
-            }
+            rank = new byte[n];
+            for (int i = 0; i < n; i++) parent[i] = i;
         }
 
         int find(int v) {
@@ -34,16 +31,17 @@ public class Kruskal3 {
         }
 
         boolean union(int u, int v) {
-            u = find(u);
-            v = find(v);
-            if (u == v) return false;
-            if (size[u] < size[v]) {
-                int tmp = u;
-                u = v;
-                v = tmp;
+            int rootFirst = find(u);
+            int rootSecond = find(v);
+            if (rootFirst == rootSecond) return false;
+            if (rank[rootFirst] < rank[rootSecond]) {
+                parent[rootFirst] = rootSecond;
+            } else if (rank[rootFirst] > rank[rootSecond]) {
+                parent[rootSecond] = rootFirst;
+            } else {
+                parent[rootSecond] = rootFirst;
+                rank[rootFirst]++;
             }
-            parent[v] = u;
-            size[u] += size[v];
             return true;
         }
     }
@@ -59,14 +57,15 @@ public class Kruskal3 {
             edges[i] = new Edge(scanner.nextInt(), scanner.nextInt(), scanner.nextLong());
         }
 
-        Arrays.sort(edges, Comparator.comparingLong(e -> e.weight));
+        Arrays.sort(edges, Comparator.comparingLong((Edge e) -> e.weight)
+                .thenComparingInt(e -> e.u).thenComparingInt(e -> e.v));
         DSU dsu = new DSU(n);
         long cost = 0;
         int selected = 0;
 
         // алгоритм краскала
         for (Edge edge : edges) {
-            if (edge.u != edge.v && dsu.union(edge.u, edge.v)) {
+            if (dsu.union(edge.u, edge.v)) {
                 cost = Math.addExact(cost, edge.weight);
                 selected++;
             }
