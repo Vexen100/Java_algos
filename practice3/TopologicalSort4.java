@@ -1,7 +1,6 @@
-import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Queue;
+import java.util.PriorityQueue;
 import java.util.Scanner;
 
 public class TopologicalSort4 {
@@ -24,7 +23,7 @@ public class TopologicalSort4 {
             indegree[v]++;
         }
 
-        Queue<Integer> queue = new ArrayDeque<>();
+        PriorityQueue<Integer> queue = new PriorityQueue<>();
         for (int i = 0; i < n; i++) {
             if (indegree[i] == 0) queue.add(i);
         }
@@ -34,7 +33,7 @@ public class TopologicalSort4 {
 
         // алгоритм кана
         while (!queue.isEmpty()) {
-            int u = queue.poll();
+            int u = queue.remove();
             order[count++] = u;
             for (int v : graph.get(u)) {
                 indegree[v]--;
