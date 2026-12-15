@@ -1,29 +1,10 @@
-import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
-import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 public class Dijkstra2 {
-    private static class Edge {
-        int to;
-        long weight;
-
-        Edge(int to, long weight) {
-            this.to = to;
-            this.weight = weight;
-        }
-    }
-
-    private static class State {
-        int vertex;
-        long distance;
-
-        State(int vertex, long distance) {
-            this.vertex = vertex;
-            this.distance = distance;
-        }
-    }
+    private record Entry(int vertex, long distance) { }
 
     private static final class BinaryMinHeap<T> {
         private static final int DEFAULT_CAPACITY = 8;
@@ -123,6 +104,56 @@ public class Dijkstra2 {
         }
     }
 
+    static long[] search(Graph graph, int source) {
+        if (source < 0 || source >= graph.vertexCount()) {
+            throw new IndexOutOfBoundsException("vertex out of range: " + source);
+        }
+        validateNonNegativeWeights(graph);
+
+        long[] distance = new long[graph.vertexCount()];
+        Arrays.fill(distance, -1);
+        distance[source] = 0;
+
+        BinaryMinHeap<Entry> queue = new BinaryMinHeap<>(
+                Comparator.comparingLong(Entry::distance).thenComparingInt(Entry::vertex));
+        queue.add(new Entry(source, 0));
+
+        // алгоритм дейкстры
+        while (!queue.isEmpty()) {
+            Entry current = queue.removeMin();
+            if (current.distance != distance[current.vertex]) continue;
+
+            graph.forEachOutgoing(current.vertex, (to, weight) -> {
+                if (current.distance > Long.MAX_VALUE - weight) return;
+                long candidate = current.distance + weight;
+                if (distance[to] == -1 || candidate < distance[to]) {
+                    distance[to] = candidate;
+                    queue.add(new Entry(to, candidate));
+                }
+            });
+        }
+        // проверка переполнения
+        for (int vertex = 0; vertex < graph.vertexCount(); vertex++) {
+            if (distance[vertex] == -1) continue;
+            graph.forEachOutgoing(vertex, (to, weight) -> {
+                if (distance[to] == -1) {
+                    throw new ArithmeticException("path length exceeds long range");
+                }
+            });
+        }
+        return distance;
+    }
+
+    private static void validateNonNegativeWeights(Graph graph) {
+        for (int vertex = 0; vertex < graph.vertexCount(); vertex++) {
+            graph.forEachOutgoing(vertex, (to, weight) -> {
+                if (weight < 0) {
+                    throw new IllegalArgumentException("отрицательный вес");
+                }
+            });
+        }
+    }
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         if (!scanner.hasNextInt()) return;
@@ -131,53 +162,18 @@ public class Dijkstra2 {
         int m = scanner.nextInt();
         int s = scanner.nextInt();
 
-        List<List<Edge>> graph = new ArrayList<>();
-        for (int i = 0; i < n; i++) {
-            graph.add(new ArrayList<>());
-        }
-
+        Graph graph = new AdjacencyListGraph(n, false);
         for (int i = 0; i < m; i++) {
-            int u = scanner.nextInt();
-            int v = scanner.nextInt();
-            long w = scanner.nextLong();
-            if (w < 0) throw new IllegalArgumentException("отрицательный вес");
-            graph.get(u).add(new Edge(v, w));
-            graph.get(v).add(new Edge(u, w));
+            graph.addEdge(scanner.nextInt(), scanner.nextInt(), scanner.nextLong());
         }
 
-        long[] distance = new long[n];
-        boolean[] reachable = new boolean[n];
-        BinaryMinHeap<State> queue = new BinaryMinHeap<>(
-                Comparator.comparingLong((State a) -> a.distance).thenComparingInt(a -> a.vertex));
-        reachable[s] = true;
-        queue.add(new State(s, 0));
-
-        // алгоритм дейкстры
-        while (!queue.isEmpty()) {
-            State current = queue.removeMin();
-            if (current.distance != distance[current.vertex]) continue;
-
-            for (Edge edge : graph.get(current.vertex)) {
-                if (current.distance > Long.MAX_VALUE - edge.weight) continue;
-                long next = current.distance + edge.weight;
-                if (!reachable[edge.to] || next < distance[edge.to]) {
-                    distance[edge.to] = next;
-                    reachable[edge.to] = true;
-                    queue.add(new State(edge.to, next));
-                }
-            }
-        }
-
+        long[] distance = search(graph, s);
         int unreachable = 0;
         StringBuilder output = new StringBuilder();
         for (int i = 0; i < n; i++) {
             if (i > 0) output.append(' ');
-            if (reachable[i]) {
-                output.append(distance[i]);
-            } else {
-                output.append(-1);
-                unreachable++;
-            }
+            output.append(distance[i]);
+            if (distance[i] == -1) unreachable++;
         }
         output.append(" unreachable=").append(unreachable);
         System.out.println(output);

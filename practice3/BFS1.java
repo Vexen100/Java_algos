@@ -5,12 +5,17 @@ import java.util.Scanner;
 
 public class BFS1 {
     private static class Node {
-        int value;
-        Node next;
+        private final int value;
+        private Node next;
 
-        Node(int value) {
+        Node(int value, Node next) {
             this.value = value;
+            this.next = next;
         }
+
+        int getValue() { return value; }
+        Node getNext() { return next; }
+        void setNext(Node next) { this.next = next; }
     }
 
     private static class Queue {
@@ -22,22 +27,55 @@ public class BFS1 {
         }
 
         void enqueue(int val) {
-            Node node = new Node(val);
+            Node node = new Node(val, null);
             if (tail == null) {
                 head = node;
             } else {
-                tail.next = node;
+                tail.setNext(node);
             }
             tail = node;
         }
 
         int dequeue() {
-            if (isEmpty()) throw new IllegalStateException("queue is empty");
-            int result = head.value;
-            head = head.next;
-            if (head == null) tail = null;
+            if (isEmpty()) {
+                throw new IllegalStateException("queue is empty");
+            }
+            int result = head.getValue();
+            head = head.getNext();
+            if (head == null) {
+                tail = null;
+            }
             return result;
         }
+    }
+
+    record BFSResult(int[] distances, List<Integer> layers) { }
+
+    static BFSResult search(Graph graph, int start) {
+        if (start < 0 || start >= graph.vertexCount()) {
+            throw new IndexOutOfBoundsException("vertex out of range: " + start);
+        }
+        int[] distance = new int[graph.vertexCount()];
+        Arrays.fill(distance, -1);
+        Queue queue = new Queue();
+        queue.enqueue(start);
+        distance[start] = 0;
+
+        // обход в ширину
+        List<Integer> layers = new ArrayList<>();
+        while (!queue.isEmpty()) {
+            int current = queue.dequeue();
+            int depth = distance[current];
+            if (layers.size() == depth) layers.add(0);
+            layers.set(depth, layers.get(depth) + 1);
+            graph.forEachOutgoing(current, (to, weight) -> {
+                if (distance[to] == -1) {
+                    distance[to] = distance[current] + 1;
+                    queue.enqueue(to);
+                }
+            });
+        }
+        return new BFSResult(distance, layers);
     }
 
     public static void main(String[] args) {
@@ -49,45 +87,17 @@ public class BFS1 {
         int s = scanner.nextInt();
         int t = scanner.nextInt();
 
-        List<List<Integer>> graph = new ArrayList<>();
-        for (int i = 0; i < n; i++) {
-            graph.add(new ArrayList<>());
-        }
-
+        Graph graph = new AdjacencyListGraph(n, false);
         for (int i = 0; i < m; i++) {
-            int u = scanner.nextInt();
-            int v = scanner.nextInt();
-            graph.get(u).add(v);
-            graph.get(v).add(u);
+            graph.addEdge(scanner.nextInt(), scanner.nextInt(), 1);
         }
 
-        int[] distance = new int[n];
-        Arrays.fill(distance, -1);
-        Queue queue = new Queue();
-        distance[s] = 0;
-        queue.enqueue(s);
-
-        // обход в ширину
-        List<Integer> layers = new ArrayList<>();
-        while (!queue.isEmpty()) {
-            int u = queue.dequeue();
-            int depth = distance[u];
-            if (layers.size() == depth) layers.add(0);
-            layers.set(depth, layers.get(depth) + 1);
-
-            for (int v : graph.get(u)) {
-                if (distance[v] == -1) {
-                    distance[v] = depth + 1;
-                    queue.enqueue(v);
-                }
-            }
-        }
-
+        BFSResult result = search(graph, s);
         StringBuilder output = new StringBuilder();
-        output.append("distance=").append(distance[t]).append(" layers=");
-        for (int i = 0; i < layers.size(); i++) {
+        output.append("distance=").append(result.distances()[t]).append(" layers=");
+        for (int i = 0; i < result.layers().size(); i++) {
             if (i > 0) output.append(',');
-            output.append(layers.get(i));
+            output.append(result.layers().get(i));
         }
         System.out.println(output);
     }

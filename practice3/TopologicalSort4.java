@@ -4,50 +4,52 @@ import java.util.PriorityQueue;
 import java.util.Scanner;
 
 public class TopologicalSort4 {
+    static List<Integer> sort(Graph graph) {
+        if (!graph.isDirected()) {
+            throw new IllegalArgumentException("topological sort requires a directed graph");
+        }
+        int n = graph.vertexCount();
+        int[] indegree = new int[n];
+        for (int vertex = 0; vertex < n; vertex++) {
+            graph.forEachOutgoing(vertex, (to, weight) -> indegree[to]++);
+        }
+
+        PriorityQueue<Integer> ready = new PriorityQueue<>();
+        for (int vertex = 0; vertex < n; vertex++) {
+            if (indegree[vertex] == 0) ready.add(vertex);
+        }
+
+        // алгоритм кана
+        List<Integer> order = new ArrayList<>(n);
+        while (!ready.isEmpty()) {
+            int vertex = ready.remove();
+            order.add(vertex);
+            graph.forEachOutgoing(vertex, (to, weight) -> {
+                if (--indegree[to] == 0) ready.add(to);
+            });
+        }
+        return order;
+    }
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         if (!scanner.hasNextInt()) return;
 
         int n = scanner.nextInt();
         int m = scanner.nextInt();
-        List<List<Integer>> graph = new ArrayList<>();
-        int[] indegree = new int[n];
-
-        for (int i = 0; i < n; i++) {
-            graph.add(new ArrayList<>());
-        }
+        Graph graph = new AdjacencyListGraph(n, true);
         for (int i = 0; i < m; i++) {
-            int u = scanner.nextInt();
-            int v = scanner.nextInt();
-            graph.get(u).add(v);
-            indegree[v]++;
+            graph.addEdge(scanner.nextInt(), scanner.nextInt(), 1);
         }
 
-        PriorityQueue<Integer> queue = new PriorityQueue<>();
-        for (int i = 0; i < n; i++) {
-            if (indegree[i] == 0) queue.add(i);
-        }
-
-        int[] order = new int[n];
-        int count = 0;
-
-        // алгоритм кана
-        while (!queue.isEmpty()) {
-            int u = queue.remove();
-            order[count++] = u;
-            for (int v : graph.get(u)) {
-                indegree[v]--;
-                if (indegree[v] == 0) queue.add(v);
-            }
-        }
-
-        if (count != n) {
+        List<Integer> order = sort(graph);
+        if (order.size() != n) {
             System.out.println("CYCLE");
         } else {
             StringBuilder output = new StringBuilder();
-            for (int i = 0; i < count; i++) {
+            for (int i = 0; i < order.size(); i++) {
                 if (i > 0) output.append(' ');
-                output.append(order[i]);
+                output.append(order.get(i));
             }
             System.out.println(output);
         }
