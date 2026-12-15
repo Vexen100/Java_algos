@@ -1,11 +1,45 @@
-import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Queue;
 import java.util.Scanner;
 
 public class BFS1 {
+    private static class Node {
+        int value;
+        Node next;
+
+        Node(int value) {
+            this.value = value;
+        }
+    }
+
+    private static class Queue {
+        private Node head;
+        private Node tail;
+
+        boolean isEmpty() {
+            return head == null;
+        }
+
+        void enqueue(int val) {
+            Node node = new Node(val);
+            if (tail == null) {
+                head = node;
+            } else {
+                tail.next = node;
+            }
+            tail = node;
+        }
+
+        int dequeue() {
+            if (isEmpty()) throw new IllegalStateException("queue is empty");
+            int result = head.value;
+            head = head.next;
+            if (head == null) tail = null;
+            return result;
+        }
+    }
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         if (!scanner.hasNextInt()) return;
@@ -29,14 +63,14 @@ public class BFS1 {
 
         int[] distance = new int[n];
         Arrays.fill(distance, -1);
-        Queue<Integer> queue = new ArrayDeque<>();
+        Queue queue = new Queue();
         distance[s] = 0;
-        queue.add(s);
+        queue.enqueue(s);
 
         // обход в ширину
         List<Integer> layers = new ArrayList<>();
         while (!queue.isEmpty()) {
-            int u = queue.poll();
+            int u = queue.dequeue();
             int depth = distance[u];
             if (layers.size() == depth) layers.add(0);
             layers.set(depth, layers.get(depth) + 1);
@@ -44,7 +78,7 @@ public class BFS1 {
             for (int v : graph.get(u)) {
                 if (distance[v] == -1) {
                     distance[v] = depth + 1;
-                    queue.add(v);
+                    queue.enqueue(v);
                 }
             }
         }
