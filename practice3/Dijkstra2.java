@@ -9,8 +9,8 @@ public class Dijkstra2 {
         int m = scanner.nextInt();
         int s = scanner.nextInt();
 
-        // двусторонние переправы
-        Graph graph = new AdjacencyListGraph(n, false);
+        // односторонние переправы
+        Graph graph = new AdjacencyListGraph(n, true);
         for (int i = 0; i < m; i++) {
             graph.addEdge(scanner.nextInt(), scanner.nextInt(), scanner.nextLong());
         }
