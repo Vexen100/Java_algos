@@ -28,7 +28,17 @@ public final class EdgeListGraph implements EdgeGraph {
         edges.add(new WeightedEdge(from, to, weight));
     }
 
-    // обход рёбер
+    @Override
+    public boolean containsEdge(int from, int to) {
+        checkVertex(from);
+        checkVertex(to);
+        for (WeightedEdge edge : edges) {
+            if (edge.from() == from && edge.to() == to) return true;
+            if (!directed && edge.from() == to && edge.to() == from) return true;
+        }
+        return false;
+    }
+
     @Override
     public void forEachOutgoing(int from, EdgeConsumer consumer) {
         checkVertex(from);

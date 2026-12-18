@@ -32,6 +32,18 @@ public class AdjacencyListGraph implements Graph {
     }
 
     @Override
+    public boolean containsEdge(int from, int to) {
+        checkVertex(from);
+        checkVertex(to);
+        for (AdjacencyListNode node = heads[from]; node != null; node = node.getNext()) {
+            if (node.getTo() == to) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
     public void forEachOutgoing(int from, EdgeConsumer consumer) {
         checkVertex(from);
         if (consumer == null) {
@@ -49,21 +61,5 @@ public class AdjacencyListGraph implements Graph {
         if (vertex < 0 || vertex >= heads.length) {
             throw new IndexOutOfBoundsException("vertex out of range: " + vertex);
         }
-    }
-
-    private static class AdjacencyListNode {
-        private final int to;
-        private final long weight;
-        private final AdjacencyListNode next;
-
-        AdjacencyListNode(int to, long weight, AdjacencyListNode next) {
-            this.to = to;
-            this.weight = weight;
-            this.next = next;
-        }
-
-        int getTo() { return to; }
-        long getWeight() { return weight; }
-        AdjacencyListNode getNext() { return next; }
     }
 }
