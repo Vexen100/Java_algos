@@ -10,12 +10,14 @@ public class BFS1 {
         int s = scanner.nextInt();
         int t = scanner.nextInt();
 
+        // двусторонние переходы
         Graph graph = new AdjacencyListGraph(n, false);
         for (int i = 0; i < m; i++) {
             graph.addEdge(scanner.nextInt(), scanner.nextInt(), 1);
         }
 
         BFSResult result = BFS.search(graph, s);
+        // расстояние и слои
         StringBuilder output = new StringBuilder();
         output.append("distance=").append(result.distanceTo(t)).append(" layers=");
         for (int i = 0; i < result.layers().size(); i++) {

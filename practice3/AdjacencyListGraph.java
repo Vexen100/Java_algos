@@ -26,7 +26,7 @@ public class AdjacencyListGraph implements Graph {
         checkVertex(from);
         checkVertex(to);
         this.heads[from] = new AdjacencyListNode(to, weight, this.heads[from]);
-        if (!directed) {
+        if (!directed) { // обратное ребро
             this.heads[to] = new AdjacencyListNode(from, weight, this.heads[to]);
         }
     }
@@ -49,6 +49,7 @@ public class AdjacencyListGraph implements Graph {
         if (consumer == null) {
             throw new IllegalArgumentException("consumer must not be null");
         }
+        // обход соседей
         for (AdjacencyListNode node = heads[from];
              node != null;
              node = node.getNext()

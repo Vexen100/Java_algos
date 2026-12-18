@@ -15,6 +15,7 @@ public final class Kruskal {
 
         List<WeightedEdge> sortedEdges = new ArrayList<>();
         edgeGraph.forEachEdge(sortedEdges::add);
+        // сортировка рёбер
         sortedEdges.sort(Comparator.comparingLong(WeightedEdge::weight)
                 .thenComparingInt(WeightedEdge::from)
                 .thenComparingInt(WeightedEdge::to));
@@ -22,6 +23,7 @@ public final class Kruskal {
         DisjointSetUnion dsu = new DisjointSetUnion(edgeGraph.vertexCount());
         List<WeightedEdge> chosen = new ArrayList<>();
         long totalWeight = 0;
+        // выбор рёбер
         for (WeightedEdge edge : sortedEdges) {
             if (dsu.union(edge.from(), edge.to())) {
                 chosen.add(edge);

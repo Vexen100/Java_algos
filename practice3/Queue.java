@@ -7,6 +7,7 @@ public class Queue {
         return head == null;
     }
 
+    // добавление в конец
     void enqueue(int val) {
         Node node = new Node(val, null);
         if (tail == null) {
@@ -17,6 +18,7 @@ public class Queue {
         tail = node;
     }
 
+    // извлечение из начала
     int dequeue() {
         if (isEmpty()) {
             throw new IllegalStateException("queue is empty");

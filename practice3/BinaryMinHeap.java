@@ -52,6 +52,7 @@ public final class BinaryMinHeap<T> {
         return minimum;
     }
 
+    // подъём элемента
     private void siftUp(int index) {
         while (index > 0) {
             int parent = (index - 1) / 2;
@@ -61,6 +62,7 @@ public final class BinaryMinHeap<T> {
         }
     }
 
+    // спуск элемента
     private void siftDown(int index) {
         while (true) {
             int left = index * 2 + 1;
@@ -81,6 +83,7 @@ public final class BinaryMinHeap<T> {
         elements[second] = value;
     }
 
+    // расширение массива
     private void ensureCapacity() {
         if (size == elements.length) {
             int newCapacity = elements.length <= Integer.MAX_VALUE / 2

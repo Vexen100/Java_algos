@@ -18,13 +18,15 @@ public final class Dijkstra {
         BinaryMinHeap<Entry> queue = new BinaryMinHeap<>(
                 Comparator.comparingLong(Entry::distance).thenComparingInt(Entry::vertex));
         queue.add(new Entry(source, 0));
+        // поиск кратчайших путей
         while (!queue.isEmpty()) {
-            Entry current = queue.removeMin();
+            Entry current = queue.removeMin(); // ближайшая вершина
             if (current.distance != distance[current.vertex]) continue; // устаревшая запись
 
             graph.forEachOutgoing(current.vertex, (to, weight) -> {
-                if (current.distance > Long.MAX_VALUE - weight) return;
+                if (current.distance > Long.MAX_VALUE - weight) return; // пропуск переполнения
                 long candidate = current.distance + weight;
+                // улучшение расстояния
                 if (distance[to] == DijkstraResult.UNREACHABLE || candidate < distance[to]) {
                     distance[to] = candidate;
                     parent[to] = current.vertex;

@@ -55,7 +55,7 @@ public final class EdgeListGraph implements EdgeGraph {
     }
 
     @Override
-    public void forEachEdge(Consumer<WeightedEdge> consumer) {
+    public void forEachEdge(Consumer<WeightedEdge> consumer) { // перебор рёбер
         if (consumer == null) {
             throw new IllegalArgumentException("consumer must not be null");
         }

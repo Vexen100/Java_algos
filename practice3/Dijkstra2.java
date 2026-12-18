@@ -9,6 +9,7 @@ public class Dijkstra2 {
         int m = scanner.nextInt();
         int s = scanner.nextInt();
 
+        // двусторонние переправы
         Graph graph = new AdjacencyListGraph(n, false);
         for (int i = 0; i < m; i++) {
             graph.addEdge(scanner.nextInt(), scanner.nextInt(), scanner.nextLong());
@@ -16,6 +17,7 @@ public class Dijkstra2 {
 
         DijkstraResult result = Dijkstra.search(graph, s);
         long[] distance = result.distances();
+        // подсчёт недостижимых
         int unreachable = 0;
         StringBuilder output = new StringBuilder();
         for (int i = 0; i < n; i++) {

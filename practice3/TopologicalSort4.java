@@ -8,6 +8,7 @@ public class TopologicalSort4 {
 
         int n = scanner.nextInt();
         int m = scanner.nextInt();
+        // зависимости модулей
         Graph graph = new AdjacencyListGraph(n, true);
         for (int i = 0; i < m; i++) {
             graph.addEdge(scanner.nextInt(), scanner.nextInt(), 1);
@@ -15,6 +16,7 @@ public class TopologicalSort4 {
 
         TopologicalSortResult result = TopologicalSort.sort(graph);
         List<Integer> order = result.order();
+        // проверка цикла
         if (!result.acyclic()) {
             System.out.println("CYCLE");
         } else {

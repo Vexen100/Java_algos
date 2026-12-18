@@ -13,6 +13,7 @@ public final class DisjointSetUnion {
 
     public int find(int value) {
         check(value);
+        // сжатие путей
         if (parent[value] != value) parent[value] = find(parent[value]);
         return parent[value];
     }
@@ -20,7 +21,8 @@ public final class DisjointSetUnion {
     public boolean union(int first, int second) {
         int rootFirst = find(first);
         int rootSecond = find(second);
-        if (rootFirst == rootSecond) return false;
+        if (rootFirst == rootSecond) return false; // одна компонента
+        // объединение по рангу
         if (rank[rootFirst] < rank[rootSecond]) {
             parent[rootFirst] = rootSecond;
         } else if (rank[rootFirst] > rank[rootSecond]) {

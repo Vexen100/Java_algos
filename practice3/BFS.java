@@ -18,15 +18,17 @@ public class BFS {
         queue.enqueue(start);
         distance[start] = 0;
         List<Integer> layers = new ArrayList<>();
+        // обход в ширину
         while (!queue.isEmpty()) {
             int current = queue.dequeue();
-            // подсчёт слоёв
+            // подсчёт вершин слоя
             int depth = distance[current];
             if (layers.size() == depth) layers.add(0);
             layers.set(depth, layers.get(depth) + 1);
             graph.forEachOutgoing(
                     current,
                     (to, weight) -> {
+                        // непосещённый сосед
                         if (distance[to] == -1) {
                             distance[to] = distance[current] + 1;
                             parent[to] = current;
