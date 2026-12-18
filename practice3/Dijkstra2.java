@@ -3,7 +3,6 @@ import java.util.Scanner;
 public class Dijkstra2 {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        if (!scanner.hasNextInt()) return;
 
         int n = scanner.nextInt();
         int m = scanner.nextInt();

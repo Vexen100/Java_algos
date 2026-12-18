@@ -24,22 +24,17 @@ public final class Dijkstra {
             if (current.distance != distance[current.vertex]) continue; // устаревшая запись
 
             graph.forEachOutgoing(current.vertex, (to, weight) -> {
-                if (current.distance > Long.MAX_VALUE - weight) return; // пропуск переполнения
-                long candidate = current.distance + weight;
+                long candidate;
+                try {
+                    candidate = Math.addExact(current.distance, weight);
+                } catch (ArithmeticException overflow) {
+                    throw new ArithmeticException("path length exceeds long range");
+                }
                 // улучшение расстояния
                 if (distance[to] == DijkstraResult.UNREACHABLE || candidate < distance[to]) {
                     distance[to] = candidate;
                     parent[to] = current.vertex;
                     queue.add(new Entry(to, candidate));
-                }
-            });
-        }
-        // проверка переполнения
-        for (int vertex = 0; vertex < n; vertex++) {
-            if (distance[vertex] == DijkstraResult.UNREACHABLE) continue;
-            graph.forEachOutgoing(vertex, (to, weight) -> {
-                if (distance[to] == DijkstraResult.UNREACHABLE) {
-                    throw new ArithmeticException("path length exceeds long range");
                 }
             });
         }
