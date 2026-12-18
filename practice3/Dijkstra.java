@@ -11,6 +11,7 @@ public final class Dijkstra {
         int n = graph.vertexCount();
         long[] distance = new long[n];
         int[] parent = new int[n];
+        boolean[] overflow = new boolean[n];
         Arrays.fill(distance, DijkstraResult.UNREACHABLE);
         Arrays.fill(parent, -1);
         distance[source] = 0;
@@ -27,8 +28,10 @@ public final class Dijkstra {
                 long candidate;
                 try {
                     candidate = Math.addExact(current.distance, weight);
-                } catch (ArithmeticException overflow) {
-                    throw new ArithmeticException("path length exceeds long range");
+                } catch (ArithmeticException exception) {
+                    // слишком длинный путь
+                    overflow[to] = true;
+                    return;
                 }
                 // улучшение расстояния
                 if (distance[to] == DijkstraResult.UNREACHABLE || candidate < distance[to]) {
@@ -37,6 +40,12 @@ public final class Dijkstra {
                     queue.add(new Entry(to, candidate));
                 }
             });
+        }
+        // проверка достижимости
+        for (int vertex = 0; vertex < n; vertex++) {
+            if (overflow[vertex] && distance[vertex] == DijkstraResult.UNREACHABLE) {
+                throw new ArithmeticException("path length exceeds long range");
+            }
         }
         return new DijkstraResult(source, distance, parent);
     }

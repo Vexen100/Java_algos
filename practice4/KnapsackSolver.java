@@ -16,7 +16,7 @@ public class KnapsackSolver {
                 // с предметом
                 if (item.weight <= w) {
                     dp[i][w] = Math.max(dp[i][w],
-                            dp[i - 1][w - item.weight] + item.value);
+                            Math.addExact(dp[i - 1][w - item.weight], item.value));
                 }
             }
         }
