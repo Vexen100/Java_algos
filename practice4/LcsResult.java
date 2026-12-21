@@ -1,3 +1,4 @@
+// результат поиска общей подпоследовательности
 public class LcsResult {
     public final int length;
     public final String sequence;

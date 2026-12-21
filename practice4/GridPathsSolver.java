@@ -1,7 +1,10 @@
+// подсчёт путей по сетке
 public class GridPathsSolver {
+    // решение для заданной сетки
     public long solve(char[][] grid) {
         int rows = grid.length;
         int cols = grid[0].length;
+        // число путей до каждой клетки
         long[][] dp = new long[rows][cols];
 
         // начальная клетка
@@ -10,6 +13,7 @@ public class GridPathsSolver {
         // заполнение таблицы
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
+                // пропуск препятствий и старта
                 if (grid[i][j] == '#' || (i == 0 && j == 0)) continue;
 
                 // пути сверху и слева
@@ -18,6 +22,7 @@ public class GridPathsSolver {
             }
         }
 
+        // пути до финиша
         return dp[rows - 1][cols - 1];
     }
 }

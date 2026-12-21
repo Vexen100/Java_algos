@@ -1,3 +1,4 @@
+// предмет: вес и ценность
 public class Item {
     public final int weight;
     public final long value;
