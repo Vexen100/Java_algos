@@ -1,7 +1,9 @@
+// узел списка смежности
 public class AdjacencyListNode {
 
     private int to;
     private long weight;
+    // следующее ребро в списке
     private AdjacencyListNode next;
 
     public AdjacencyListNode(int to, long weight, AdjacencyListNode next) {

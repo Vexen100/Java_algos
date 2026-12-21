@@ -1,6 +1,8 @@
+// элемент связной очереди
 public class Node {
 
     private int value;
+    // ссылка на следующий элемент
     private Node next;
 
     public Node(int value, Node next) {

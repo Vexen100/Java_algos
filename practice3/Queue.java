@@ -1,5 +1,7 @@
+// очередь на связном списке
 public class Queue {
 
+    // начало и конец очереди
     private Node head;
     private Node tail;
 
@@ -10,6 +12,7 @@ public class Queue {
     // добавление в конец
     void enqueue(int val) {
         Node node = new Node(val, null);
+        // пустая очередь
         if (tail == null) {
             head = node;
         } else {
@@ -26,6 +29,7 @@ public class Queue {
 
         int result = head.getValue();
         head = head.getNext();
+        // извлечён последний элемент
         if (head == null) {
             tail = null;
         }

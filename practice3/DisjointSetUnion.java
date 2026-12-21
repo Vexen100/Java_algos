@@ -1,5 +1,8 @@
+// система непересекающихся множеств
 public final class DisjointSetUnion {
+    // родители элементов
     private final int[] parent;
+    // ранги деревьев
     private final byte[] rank;
     private int components;
 
@@ -8,9 +11,11 @@ public final class DisjointSetUnion {
         parent = new int[size];
         rank = new byte[size];
         components = size;
+        // каждая вершина в своей компоненте
         for (int i = 0; i < size; i++) parent[i] = i;
     }
 
+    // поиск представителя компоненты
     public int find(int value) {
         check(value);
         // сжатие путей
@@ -18,6 +23,7 @@ public final class DisjointSetUnion {
         return parent[value];
     }
 
+    // объединение компонент
     public boolean union(int first, int second) {
         int rootFirst = find(first);
         int rootSecond = find(second);
@@ -29,8 +35,10 @@ public final class DisjointSetUnion {
             parent[rootSecond] = rootFirst;
         } else {
             parent[rootSecond] = rootFirst;
+            // увеличение ранга при равенстве
             rank[rootFirst]++;
         }
+        // уменьшение числа компонент
         components--;
         return true;
     }
@@ -38,6 +46,7 @@ public final class DisjointSetUnion {
     public boolean connected(int first, int second) { return find(first) == find(second); }
     public int componentCount() { return components; }
 
+    // проверка индекса элемента
     private void check(int value) {
         if (value < 0 || value >= parent.length) {
             throw new IndexOutOfBoundsException("value out of range: " + value);

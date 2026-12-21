@@ -1,10 +1,12 @@
 import java.util.List;
 import java.util.Scanner;
 
+// задача о сборке проекта
 public class TopologicalSort4 {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
+        // число модулей и зависимостей
         int n = scanner.nextInt();
         int m = scanner.nextInt();
         // зависимости модулей
@@ -13,6 +15,7 @@ public class TopologicalSort4 {
             graph.addEdge(scanner.nextInt(), scanner.nextInt(), 1);
         }
 
+        // построение порядка сборки
         TopologicalSortResult result = TopologicalSort.sort(graph);
         List<Integer> order = result.order();
         // проверка цикла

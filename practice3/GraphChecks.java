@@ -1,13 +1,16 @@
+// общие проверки графа
 final class GraphChecks {
 
     private GraphChecks() { }
 
+    // проверка наличия графа
     static void requireGraph(Graph graph) {
         if (graph == null) {
             throw new IllegalArgumentException("graph must not be null");
         }
     }
 
+    // проверка индекса вершины
     static void requireVertex(Graph graph, int vertex) {
         requireGraph(graph);
         if (vertex < 0 || vertex >= graph.vertexCount()) {

@@ -2,18 +2,23 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+// поиск в ширину
 public class BFS {
 
     private BFS() { }
 
+    // расстояния и слои от старта
     public static BFSResult search(Graph graph, int start) {
         GraphChecks.requireVertex(graph, start);
         int n = graph.vertexCount();
+        // расстояния и предшественники
         int[] distance = new int[n];
         int[] parent = new int[n];
+        // непосещённые вершины
         Arrays.fill(distance, -1);
         Arrays.fill(parent, -1);
 
+        // начальная вершина в очереди
         Queue queue = new Queue();
         queue.enqueue(start);
         distance[start] = 0;
@@ -31,6 +36,7 @@ public class BFS {
                         // непосещённый сосед
                         if (distance[to] == -1) {
                             distance[to] = distance[current] + 1;
+                            // запоминание предшественника
                             parent[to] = current;
                             queue.enqueue(to);
                         }
@@ -38,6 +44,7 @@ public class BFS {
             );
         }
 
+        // формирование результата
         return new BFSResult(start, distance, parent, layers);
     }
 }

@@ -1,5 +1,7 @@
+// граф на списках смежности
 public class AdjacencyListGraph implements Graph {
 
+    // начала списков соседей
     private final AdjacencyListNode[] heads;
     private final boolean directed;
 
@@ -21,16 +23,19 @@ public class AdjacencyListGraph implements Graph {
         return directed;
     }
 
+    // добавление ребра
     @Override
     public void addEdge(int from, int to, long weight) {
         checkVertex(from);
         checkVertex(to);
+        // вставка в начало списка
         this.heads[from] = new AdjacencyListNode(to, weight, this.heads[from]);
         if (!directed) { // обратное ребро
             this.heads[to] = new AdjacencyListNode(from, weight, this.heads[to]);
         }
     }
 
+    // поиск ребра среди соседей
     @Override
     public boolean containsEdge(int from, int to) {
         checkVertex(from);
@@ -43,6 +48,7 @@ public class AdjacencyListGraph implements Graph {
         return false;
     }
 
+    // действие для каждого соседа
     @Override
     public void forEachOutgoing(int from, EdgeConsumer consumer) {
         checkVertex(from);
@@ -58,6 +64,7 @@ public class AdjacencyListGraph implements Graph {
         }
     }
 
+    // проверка индекса вершины
     private void checkVertex(int vertex) {
         if (vertex < 0 || vertex >= heads.length) {
             throw new IndexOutOfBoundsException("vertex out of range: " + vertex);

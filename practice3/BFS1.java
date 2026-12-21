@@ -1,9 +1,11 @@
 import java.util.Scanner;
 
+// задача о переходах между этажами
 public class BFS1 {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
+        // параметры графа и поиска
         int n = scanner.nextInt();
         int m = scanner.nextInt();
         int s = scanner.nextInt();
@@ -15,6 +17,7 @@ public class BFS1 {
             graph.addEdge(scanner.nextInt(), scanner.nextInt(), 1);
         }
 
+        // запуск обхода
         BFSResult result = BFS.search(graph, s);
         // расстояние и слои
         StringBuilder output = new StringBuilder();

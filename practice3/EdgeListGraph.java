@@ -2,9 +2,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
+// граф на списке рёбер
 public final class EdgeListGraph implements EdgeGraph {
     private final int vertexCount;
     private final boolean directed;
+    // каждое ребро хранится один раз
     private final List<WeightedEdge> edges = new ArrayList<>();
 
     public EdgeListGraph(int vertexCount, boolean directed) {
@@ -21,6 +23,7 @@ public final class EdgeListGraph implements EdgeGraph {
     @Override
     public boolean isDirected() { return directed; }
 
+    // добавление ребра в список
     @Override
     public void addEdge(int from, int to, long weight) {
         checkVertex(from);
@@ -28,17 +31,20 @@ public final class EdgeListGraph implements EdgeGraph {
         edges.add(new WeightedEdge(from, to, weight));
     }
 
+    // поиск ребра в списке
     @Override
     public boolean containsEdge(int from, int to) {
         checkVertex(from);
         checkVertex(to);
         for (WeightedEdge edge : edges) {
             if (edge.from() == from && edge.to() == to) return true;
+            // обратное направление
             if (!directed && edge.from() == to && edge.to() == from) return true;
         }
         return false;
     }
 
+    // перебор соседей через список рёбер
     @Override
     public void forEachOutgoing(int from, EdgeConsumer consumer) {
         checkVertex(from);
@@ -49,6 +55,7 @@ public final class EdgeListGraph implements EdgeGraph {
             if (edge.from() == from) {
                 consumer.accept(edge.to(), edge.weight());
             } else if (!directed && edge.to() == from) {
+                // обратное направление
                 consumer.accept(edge.from(), edge.weight());
             }
         }
@@ -62,6 +69,7 @@ public final class EdgeListGraph implements EdgeGraph {
         edges.forEach(consumer);
     }
 
+    // проверка индекса вершины
     private void checkVertex(int vertex) {
         if (vertex < 0 || vertex >= vertexCount) {
             throw new IndexOutOfBoundsException("vertex out of range: " + vertex);

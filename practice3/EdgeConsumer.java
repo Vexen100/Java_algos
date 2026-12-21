@@ -1,3 +1,4 @@
+// действие над исходящим ребром
 @FunctionalInterface
 public interface EdgeConsumer {
 

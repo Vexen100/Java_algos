@@ -1,9 +1,11 @@
 import java.util.Scanner;
 
+// задача о стоимости переправ
 public class Dijkstra2 {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
+        // вершины, рёбра и старт
         int n = scanner.nextInt();
         int m = scanner.nextInt();
         int s = scanner.nextInt();
@@ -14,6 +16,7 @@ public class Dijkstra2 {
             graph.addEdge(scanner.nextInt(), scanner.nextInt(), scanner.nextLong());
         }
 
+        // поиск кратчайших путей
         DijkstraResult result = Dijkstra.search(graph, s);
         long[] distance = result.distances();
         // подсчёт недостижимых

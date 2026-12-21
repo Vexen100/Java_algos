@@ -1,21 +1,27 @@
 import java.util.Arrays;
 import java.util.Comparator;
 
+// алгоритм дейкстры
 public final class Dijkstra {
     private Dijkstra() { }
 
+    // кратчайшие пути от старта
     public static DijkstraResult search(Graph graph, int source) {
         GraphChecks.requireVertex(graph, source);
         validateNonNegativeWeights(graph);
 
         int n = graph.vertexCount();
+        // расстояния и предшественники
         long[] distance = new long[n];
         int[] parent = new int[n];
+        // отметки переполненных путей
         boolean[] overflow = new boolean[n];
+        // начальные расстояния
         Arrays.fill(distance, DijkstraResult.UNREACHABLE);
         Arrays.fill(parent, -1);
         distance[source] = 0;
 
+        // приоритет по расстоянию и номеру
         BinaryMinHeap<Entry> queue = new BinaryMinHeap<>(
                 Comparator.comparingLong(Entry::distance).thenComparingInt(Entry::vertex));
         queue.add(new Entry(source, 0));
@@ -26,6 +32,7 @@ public final class Dijkstra {
 
             graph.forEachOutgoing(current.vertex, (to, weight) -> {
                 long candidate;
+                // сложение с проверкой переполнения
                 try {
                     candidate = Math.addExact(current.distance, weight);
                 } catch (ArithmeticException exception) {
@@ -37,6 +44,7 @@ public final class Dijkstra {
                 if (distance[to] == DijkstraResult.UNREACHABLE || candidate < distance[to]) {
                     distance[to] = candidate;
                     parent[to] = current.vertex;
+                    // новая запись в куче
                     queue.add(new Entry(to, candidate));
                 }
             });
@@ -44,12 +52,14 @@ public final class Dijkstra {
         // проверка достижимости
         for (int vertex = 0; vertex < n; vertex++) {
             if (overflow[vertex] && distance[vertex] == DijkstraResult.UNREACHABLE) {
+                // нет представимого пути
                 throw new ArithmeticException("path length exceeds long range");
             }
         }
         return new DijkstraResult(source, distance, parent);
     }
 
+    // проверка неотрицательных весов
     private static void validateNonNegativeWeights(Graph graph) {
         for (int vertex = 0; vertex < graph.vertexCount(); vertex++) {
             graph.forEachOutgoing(vertex, (to, weight) -> {
@@ -60,5 +70,6 @@ public final class Dijkstra {
         }
     }
 
+    // вершина и её расстояние
     private record Entry(int vertex, long distance) { }
 }
