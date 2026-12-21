@@ -3,14 +3,17 @@ import java.util.NoSuchElementException;
 
 // бинарная минимальная куча
 public final class BinaryMinHeap<T> {
+    // начальная вместимость кучи
     private static final int DEFAULT_CAPACITY = 8;
 
     // правило сравнения элементов
     private final Comparator<? super T> comparator;
     // хранение кучи в массиве
     private Object[] elements;
+    // число элементов в куче
     private int size;
 
+    // куча стандартной вместимости
     public BinaryMinHeap(Comparator<? super T> comparator) {
         this(comparator, DEFAULT_CAPACITY);
     }
@@ -27,7 +30,9 @@ public final class BinaryMinHeap<T> {
         this.elements = new Object[Math.max(1, initialCapacity)];
     }
 
+    // проверка пустоты кучи
     public boolean isEmpty() { return size == 0; }
+    // получение числа элементов
     public int size() { return size; }
 
     // добавление и подъём элемента

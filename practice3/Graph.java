@@ -1,7 +1,9 @@
 // общий интерфейс графа
 public interface Graph {
 
+    // получение числа вершин
     int vertexCount();
+    // проверка направленности
     boolean isDirected();
     // добавление взвешенного ребра
     void addEdge(int from, int to, long weight);

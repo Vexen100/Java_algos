@@ -5,6 +5,7 @@ import java.util.List;
 // поиск в ширину
 public class BFS {
 
+    // запрет создания объекта алгоритма
     private BFS() { }
 
     // расстояния и слои от старта

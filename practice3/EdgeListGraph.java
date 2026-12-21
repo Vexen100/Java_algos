@@ -4,11 +4,14 @@ import java.util.function.Consumer;
 
 // граф на списке рёбер
 public final class EdgeListGraph implements EdgeGraph {
+    // число вершин графа
     private final int vertexCount;
+    // признак направленности графа
     private final boolean directed;
     // каждое ребро хранится один раз
     private final List<WeightedEdge> edges = new ArrayList<>();
 
+    // создание пустого графа
     public EdgeListGraph(int vertexCount, boolean directed) {
         if (vertexCount < 0) {
             throw new IllegalArgumentException("vertexCount must be non-negative");
@@ -17,9 +20,11 @@ public final class EdgeListGraph implements EdgeGraph {
         this.directed = directed;
     }
 
+    // получение числа вершин
     @Override
     public int vertexCount() { return vertexCount; }
 
+    // проверка направленности
     @Override
     public boolean isDirected() { return directed; }
 
@@ -61,8 +66,9 @@ public final class EdgeListGraph implements EdgeGraph {
         }
     }
 
+    // перебор всех рёбер по одному разу
     @Override
-    public void forEachEdge(Consumer<WeightedEdge> consumer) { // перебор рёбер
+    public void forEachEdge(Consumer<WeightedEdge> consumer) {
         if (consumer == null) {
             throw new IllegalArgumentException("consumer must not be null");
         }

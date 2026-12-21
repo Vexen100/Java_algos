@@ -2,6 +2,7 @@ import java.util.Scanner;
 
 // задача о стоимости переправ
 public class Dijkstra2 {
+    // ввод переправ, поиск и вывод расстояний
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 

@@ -3,6 +3,7 @@ import java.util.Scanner;
 
 // задача о сборке проекта
 public class TopologicalSort4 {
+    // ввод зависимостей и вывод порядка
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 

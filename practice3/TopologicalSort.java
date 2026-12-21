@@ -4,6 +4,7 @@ import java.util.PriorityQueue;
 
 // алгоритм кана
 public final class TopologicalSort {
+    // запрет создания объекта алгоритма
     private TopologicalSort() { }
 
     // построение порядка зависимостей

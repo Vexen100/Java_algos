@@ -4,6 +4,7 @@ import java.util.List;
 
 // алгоритм краскала
 public final class Kruskal {
+    // запрет создания объекта алгоритма
     private Kruskal() { }
 
     // построение минимального остовного леса

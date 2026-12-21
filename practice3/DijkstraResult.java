@@ -7,7 +7,9 @@ public final class DijkstraResult {
     // признак недостижимой вершины
     public static final long UNREACHABLE = -1;
 
+    // начальная вершина
     private final int source;
+    // кратчайшие расстояния от старта
     private final long[] distances;
     // предшественники на пути
     private final int[] parents;
@@ -19,16 +21,22 @@ public final class DijkstraResult {
         this.parents = parents.clone();
     }
 
+    // получение начальной вершины
     public int source() { return source; }
+    // получение числа вершин
     public int vertexCount() { return distances.length; }
+    // получение расстояния до вершины
     public long distanceTo(int vertex) { checkVertex(vertex); return distances[vertex]; }
+    // получение предшественника для пути
     public int parentOf(int vertex) { checkVertex(vertex); return parents[vertex]; }
+    // проверка достижимости вершины
     public boolean isReachable(int vertex) { return distanceTo(vertex) != UNREACHABLE; }
-    // копии массивов результата
+    // копия расстояний для вывода
     public long[] distances() { return distances.clone(); }
+    // копия предшественников для восстановления пути
     public int[] parents() { return parents.clone(); }
 
-    // восстановление кратчайшего пути
+    // восстановление пути, пустой список если пути нет
     public List<Integer> pathTo(int destination) {
         checkVertex(destination);
         if (!isReachable(destination)) return List.of();

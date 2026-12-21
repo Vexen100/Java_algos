@@ -4,7 +4,9 @@ import java.util.List;
 
 // результат поиска в ширину
 public final class BFSResult {
+    // начальная вершина
     private final int source;
+    // расстояния от старта
     private final int[] distances;
     // предшественники в обходе
     private final int[] parents;
@@ -19,23 +21,30 @@ public final class BFSResult {
         this.layers = List.copyOf(layers);
     }
 
+    // получение начальной вершины
     public int source() { return source; }
+    // получение числа вершин
     public int vertexCount() { return distances.length; }
+    // получение расстояния до вершины
     public int distanceTo(int vertex) {
         checkVertex(vertex);
         return distances[vertex];
     }
+    // получение предшественника для пути
     public int parentOf(int vertex) {
         checkVertex(vertex);
         return parents[vertex];
     }
+    // проверка достижимости вершины
     public boolean isReachable(int vertex) { return distanceTo(vertex) >= 0; }
-    // копии массивов результата
+    // копия расстояний для вывода
     public int[] distances() { return distances.clone(); }
+    // копия предшественников для восстановления пути
     public int[] parents() { return parents.clone(); }
+    // получение числа вершин по слоям
     public List<Integer> layers() { return layers; }
 
-    // восстановление пути
+    // восстановление пути, пустой список если пути нет
     public List<Integer> pathTo(int destination) {
         checkVertex(destination);
         if (!isReachable(destination)) return List.of();

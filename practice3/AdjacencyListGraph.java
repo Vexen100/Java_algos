@@ -3,8 +3,10 @@ public class AdjacencyListGraph implements Graph {
 
     // начала списков соседей
     private final AdjacencyListNode[] heads;
+    // признак направленности графа
     private final boolean directed;
 
+    // создание пустых списков соседей
     public AdjacencyListGraph(int vertexCount, boolean directed) {
         if (vertexCount < 0) {
             throw new IllegalArgumentException("vertexCount must be non-negative");
@@ -13,11 +15,13 @@ public class AdjacencyListGraph implements Graph {
         this.directed = directed;
     }
 
+    // получение числа вершин
     @Override
     public int vertexCount() {
         return this.heads.length;
     }
 
+    // проверка направленности
     @Override
     public boolean isDirected() {
         return directed;

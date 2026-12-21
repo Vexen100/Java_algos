@@ -1,10 +1,12 @@
 // очередь на связном списке
 public class Queue {
 
-    // начало и конец очереди
+    // первый элемент для извлечения
     private Node head;
+    // последний элемент для добавления
     private Node tail;
 
+    // проверка пустоты очереди
     boolean isEmpty() {
         return head == null;
     }

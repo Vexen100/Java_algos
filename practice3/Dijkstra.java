@@ -3,6 +3,7 @@ import java.util.Comparator;
 
 // алгоритм дейкстры
 public final class Dijkstra {
+    // запрет создания объекта алгоритма
     private Dijkstra() { }
 
     // кратчайшие пути от старта
@@ -14,7 +15,7 @@ public final class Dijkstra {
         // расстояния и предшественники
         long[] distance = new long[n];
         int[] parent = new int[n];
-        // отметки переполненных путей
+        // вершины, до которых найден слишком длинный путь
         boolean[] overflow = new boolean[n];
         // начальные расстояния
         Arrays.fill(distance, DijkstraResult.UNREACHABLE);
@@ -49,7 +50,7 @@ public final class Dijkstra {
                 }
             });
         }
-        // проверка достижимости
+        // ошибка только если не найден путь в пределах long
         for (int vertex = 0; vertex < n; vertex++) {
             if (overflow[vertex] && distance[vertex] == DijkstraResult.UNREACHABLE) {
                 // нет представимого пути
@@ -70,6 +71,6 @@ public final class Dijkstra {
         }
     }
 
-    // вершина и её расстояние
+    // запись кучи: номер вершины и текущее расстояние
     private record Entry(int vertex, long distance) { }
 }

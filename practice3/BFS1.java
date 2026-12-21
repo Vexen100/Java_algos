@@ -2,6 +2,7 @@ import java.util.Scanner;
 
 // задача о переходах между этажами
 public class BFS1 {
+    // ввод графа, поиск и вывод ответа
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 

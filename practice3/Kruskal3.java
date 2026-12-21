@@ -2,6 +2,7 @@ import java.util.Scanner;
 
 // задача о сети датчиков
 public class Kruskal3 {
+    // ввод сети, построение остова и вывод
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 

@@ -4,8 +4,10 @@ public final class DisjointSetUnion {
     private final int[] parent;
     // ранги деревьев
     private final byte[] rank;
+    // число отдельных компонент
     private int components;
 
+    // создание отдельных множеств
     public DisjointSetUnion(int size) {
         if (size < 0) throw new IllegalArgumentException("size must be non-negative");
         parent = new int[size];
@@ -23,7 +25,7 @@ public final class DisjointSetUnion {
         return parent[value];
     }
 
-    // объединение компонент
+    // объединение компонент, false если они уже связаны
     public boolean union(int first, int second) {
         int rootFirst = find(first);
         int rootSecond = find(second);
@@ -43,7 +45,9 @@ public final class DisjointSetUnion {
         return true;
     }
 
+    // проверка принадлежности одной компоненте
     public boolean connected(int first, int second) { return find(first) == find(second); }
+    // получение числа компонент
     public int componentCount() { return components; }
 
     // проверка индекса элемента
