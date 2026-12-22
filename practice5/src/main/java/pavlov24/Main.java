@@ -17,7 +17,7 @@ public class Main {
 
     // запуск экспериментов с разными seed
     public static void main(String[] args) {
-        long[] seeds = {42, 123, 777};
+        long[] seeds = {497, 550, 763};
         for (long seed : seeds) {
             compare(seed);
             System.out.println();
