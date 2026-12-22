@@ -19,9 +19,8 @@ public final class PulseEffect implements AnimationEffect {
     @Override public List<SliderSpec> parameters() { return PARAMETERS; }
 
     @Override public ImageData render(ImageData source, double progress, Map<String, Double> parameters) {
-        // плавное изменение яркости за цикл
-        double strength = parameters.get("strength");
-        double opacity = 1 - strength * (1 - Math.cos(2 * Math.PI * progress)) / 2;
-        return AnimationEffectSupport.scaleByOpacity(source, (x, y) -> opacity);
+        // TODO: используйте периодическую функцию от progress и параметр strength,
+        // чтобы получить коэффициент яркости, затем примените его ко всем пикселям.
+        return source;
     }
 }
