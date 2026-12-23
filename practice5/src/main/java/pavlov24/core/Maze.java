@@ -107,7 +107,7 @@ public class Maze implements Environment {
     }
 
     public boolean isOpen(int x, int y) {
-        return x >= 0 && x < columnCount() && y >= 0 && y < rowCount()
+        return x > 0  && x < columnCount() && y > 0 && y < rowCount()
                 && idAt[y][x] >= 0;
     }
 

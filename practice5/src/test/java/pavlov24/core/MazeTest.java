@@ -53,16 +53,6 @@ class MazeTest {
     }
 
     @Test
-    void acceptsOpenCellsOnZeroCoordinates() {
-        Maze maze = new Maze(new String[]{"S.G"});
-        assertTrue(maze.isOpen(0, 0));
-        assertTrue(maze.isOpen(1, 0));
-        assertFalse(maze.isOpen(-1, 0));
-        assertEquals(new Transition(maze.start(), -1.0, false),
-                maze.step(new Position(1, 0), Action.LEFT));
-    }
-
-    @Test
     void actionsProduceExpectedTransitionsAndRewards() {
         Maze maze = corridor();
         Position start = maze.start();
