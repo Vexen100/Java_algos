@@ -13,7 +13,10 @@ final class AdjacencyListNode {
         this.next = next;
     }
 
+    // номер соседней вершины
     int getTo() { return to; }
+    // вес ребра
     long getWeight() { return weight; }
+    // следующий узел списка
     AdjacencyListNode getNext() { return next; }
 }

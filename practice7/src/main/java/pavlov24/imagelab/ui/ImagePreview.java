@@ -8,10 +8,13 @@ import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 
+// панель предпросмотра изображения
 final class ImagePreview extends JPanel {
     private BufferedImage image;
     ImagePreview() { setPreferredSize(new Dimension(420, 360)); setBackground(new Color(235, 239, 245)); }
+    // замена картинки для показа
     void setImage(BufferedImage image) { this.image=image; repaint(); }
+    // отрисовка с сохранением пропорций
     @Override protected void paintComponent(Graphics graphics) {
         super.paintComponent(graphics);
         if (image==null) return;

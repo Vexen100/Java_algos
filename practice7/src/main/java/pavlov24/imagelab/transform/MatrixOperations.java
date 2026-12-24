@@ -25,6 +25,7 @@ public final class MatrixOperations {
         return multiply(left, right, true, blockSize);
     }
 
+    // вычисление произведения выбранным способом
     private static double[][] multiply(double[][] left, double[][] right, boolean blocked, int blockSize) {
         if (left.length == 0 || right.length == 0 || left[0].length != right.length) {
             throw new IllegalArgumentException("Incompatible matrix dimensions");

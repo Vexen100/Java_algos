@@ -5,9 +5,11 @@ import pavlov24.imagelab.ui.ImageLabFrame;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
+// точка входа приложения обработки изображений
 public final class ImageLabApp {
     private ImageLabApp() {}
 
+    // запуск графического интерфейса
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             try {

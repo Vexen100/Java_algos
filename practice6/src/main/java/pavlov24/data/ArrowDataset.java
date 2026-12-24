@@ -12,14 +12,18 @@ import java.util.List;
 public final class ArrowDataset {
     private final List<ArrowSample> samples;
 
+    // создание неизменяемого набора примеров
     public ArrowDataset(List<ArrowSample> samples) {
         if (samples.isEmpty()) throw new IllegalArgumentException("Набор данных пуст");
         this.samples = Collections.unmodifiableList(new ArrayList<>(samples));
     }
 
+    // примеры для обучения и оценки
     public List<ArrowSample> samples() { return samples; }
+    // число примеров
     public int size() { return samples.size(); }
 
+    // чтение пикселей и меток из csv
     public static ArrowDataset loadCsv(Path path) throws IOException {
         List<ArrowSample> samples = new ArrayList<>();
         try (BufferedReader reader = Files.newBufferedReader(path)) {

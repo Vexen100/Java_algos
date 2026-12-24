@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+// проверка обучения агента
 class QLearningAgentTest {
     private static final Position START = new Position(0, 0);
     private static final Position GOAL = new Position(1, 0);
@@ -132,6 +133,7 @@ class QLearningAgentTest {
         for (int i = 0; i < expected.length; i++) assertArrayEquals(expected[i], actual[i]);
     }
 
+    // простая линейная среда для проверки агента
     private static final class LineEnvironment implements Environment {
         @Override
         public Transition step(Position state, Action action) {

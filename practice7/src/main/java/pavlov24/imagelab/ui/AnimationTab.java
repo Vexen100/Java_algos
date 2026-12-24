@@ -44,6 +44,7 @@ final class AnimationTab extends JPanel {
     private AnimationEffect effect;
     private ScheduledFuture<?> animation;
 
+    // создание вкладки анимации
     AnimationTab(ImageData source) {
         super(new BorderLayout(12, 12));
         setBorder(BorderFactory.createEmptyBorder(12, 14, 12, 14));
@@ -85,6 +86,7 @@ final class AnimationTab extends JPanel {
         select(kind);
     }
 
+    // замена исходного изображения
     void setSource(ImageData image) {
         stop();
         source = image;
@@ -109,6 +111,7 @@ final class AnimationTab extends JPanel {
         status.setText("Эффект: " + effect.title());
     }
 
+    // создание ползунка эффекта
     private JPanel createSlider(SliderSpec specification) {
         JPanel panel = new JPanel(new BorderLayout(4, 2));
         panel.setOpaque(false);
@@ -158,6 +161,7 @@ final class AnimationTab extends JPanel {
         }, 0, 33, TimeUnit.MILLISECONDS);
     }
 
+    // остановка расчёта кадров
     private void stop() {
         generation.incrementAndGet();
         if (animation != null) {
@@ -166,6 +170,7 @@ final class AnimationTab extends JPanel {
         }
     }
 
+    // панель предпросмотра кадра
     private JPanel column(String title, ImagePreview preview) {
         JPanel panel = new JPanel(new BorderLayout(4, 4));
         panel.setOpaque(false);

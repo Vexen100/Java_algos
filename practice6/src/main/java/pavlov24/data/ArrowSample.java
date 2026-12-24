@@ -10,6 +10,7 @@ public final class ArrowSample {
     private final double[] pixels;
     private final ArrowDirection direction;
 
+    // создание примера из пикселей и направления
     public ArrowSample(double[] pixels, ArrowDirection direction) {
         if (pixels.length != PIXEL_COUNT) {
             throw new IllegalArgumentException("Ожидалось 256 пикселей, получено " + pixels.length);
@@ -18,7 +19,9 @@ public final class ArrowSample {
         this.direction = direction;
     }
 
+    // копия пикселей для сети
     public double[] pixels() { return pixels.clone(); }
+    // правильный класс примера
     public ArrowDirection direction() { return direction; }
 
     @Override

@@ -14,6 +14,7 @@ public final class MatrixBenchmark {
 
     private MatrixBenchmark() {}
 
+    // замеры двух способов умножения
     public static List<Row> run() {
         List<Row> rows = new ArrayList<>();
         Random random = new Random(20261130L);
@@ -56,6 +57,7 @@ public final class MatrixBenchmark {
         return rows;
     }
 
+    // случайная матрица для замеров
     private static double[][] randomMatrix(int size, Random random) {
         double[][] matrix = new double[size][size];
         for (int row = 0; row < size; row++) {
@@ -64,16 +66,19 @@ public final class MatrixBenchmark {
         return matrix;
     }
 
+    // перевод времени в миллисекунды
     private static double elapsedMillis(long startNanos) {
         return (System.nanoTime() - startNanos) / 1_000_000.0;
     }
 
+    // медиана замеров
     private static double median(double[] values) {
         double[] sorted = values.clone();
         Arrays.sort(sorted);
         return sorted[sorted.length / 2];
     }
 
+    // максимальная разница результатов
     private static double maxDifference(double[][] left, double[][] right) {
         double maximum = 0;
         for (int row = 0; row < left.length; row++) {
@@ -84,9 +89,11 @@ public final class MatrixBenchmark {
         return maximum;
     }
 
+    // проверка отмены замеров
     private static void checkCancelled() {
         if (Thread.currentThread().isInterrupted()) throw new java.util.concurrent.CancellationException();
     }
 
+    // результаты замеров для одного размера
     public record Row(int size, double naiveMillis, double blockedMillis, double maxDifference) {}
 }

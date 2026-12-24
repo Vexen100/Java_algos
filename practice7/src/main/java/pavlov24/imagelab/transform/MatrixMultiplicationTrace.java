@@ -7,6 +7,7 @@ import java.util.List;
 public final class MatrixMultiplicationTrace {
     private MatrixMultiplicationTrace() {}
 
+    // порядок операций для пошагового показа
     public static List<Step> steps(int rows, int inner, int columns, boolean blocked, int blockSize) {
         List<Step> steps = new ArrayList<>(rows * inner * columns);
         if (!blocked) {

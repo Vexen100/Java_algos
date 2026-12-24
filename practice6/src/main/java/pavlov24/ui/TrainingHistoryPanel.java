@@ -25,17 +25,20 @@ public final class TrainingHistoryPanel extends JPanel {
                 javax.swing.BorderFactory.createEmptyBorder(8, 8, 8, 8)));
     }
 
+    // замена истории обучения
     public void setPoints(List<TrainingPoint> newPoints) {
         points.clear();
         points.addAll(newPoints);
         repaint();
     }
 
+    // добавление результата эпохи
     public void addPoint(TrainingPoint point) {
         points.add(point);
         repaint();
     }
 
+    // отрисовка двух графиков
     @Override
     protected void paintComponent(Graphics graphics) {
         super.paintComponent(graphics);
@@ -48,6 +51,7 @@ public final class TrainingHistoryPanel extends JPanel {
         g.dispose();
     }
 
+    // график ошибки на обучении и тесте
     private void drawLossPlot(Graphics2D g, int x, int y, int width, int height) {
         g.setColor(new Color(28, 42, 62));
         g.setFont(getFont().deriveFont(Font.BOLD, 13f));
@@ -62,6 +66,7 @@ public final class TrainingHistoryPanel extends JPanel {
                 new Color(41, 148, 107), "train", new Color(49, 112, 207), "test");
     }
 
+    // график точности распознавания
     private void drawAccuracyPlot(Graphics2D g, int x, int y, int width, int height) {
         g.setColor(new Color(28, 42, 62));
         g.setFont(getFont().deriveFont(Font.BOLD, 13f));
@@ -86,6 +91,7 @@ public final class TrainingHistoryPanel extends JPanel {
         }
     }
 
+    // отрисовка осей графика
     private void drawAxes(Graphics2D g, int left, int top, int width, int height,
                           double maxY, String bottomLabel, String topLabel) {
         g.setStroke(new BasicStroke(1f));
@@ -103,6 +109,7 @@ public final class TrainingHistoryPanel extends JPanel {
         g.drawString("эпоха", left + width - 32, top + height + 27);
     }
 
+    // линия изменения ошибки по эпохам
     private void drawSeries(Graphics2D g, int left, int top, int width, int height,
                             double maxY, boolean training, Color color) {
         if (points.isEmpty()) return;

@@ -8,6 +8,7 @@ import java.nio.charset.StandardCharsets;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+// проверка консольного сравнения алгоритмов
 class MainTest {
     @Test
     void runsBfsValueIterationAndQLearningDemonstration() {

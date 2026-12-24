@@ -7,6 +7,7 @@ import java.util.Map;
 
 /** Демонстрирует сепарабельное размытие двумя матричными произведениями. */
 public final class MatrixBlurTransform extends AbstractImageTransform {
+    // настройка радиуса и способа умножения
     public MatrixBlurTransform() {
         super("matrix", "Умножение матриц",
                 "Серое изображение A размывается как C = Hy · A · Hxᵀ. Наивный и блочный алгоритмы дают одинаковый результат.",
@@ -14,6 +15,7 @@ public final class MatrixBlurTransform extends AbstractImageTransform {
                 slider("algorithm", "Алгоритм: 0 — обычный, 1 — блочный", 0, 1, 1, 0));
     }
 
+    // размытие через умножение матриц
     @Override public ImageData apply(ImageData source, Map<String, Double> parameters) {
         int radius = parameters.get("radius").intValue();
         boolean blocked = parameters.get("algorithm") == 1.0;

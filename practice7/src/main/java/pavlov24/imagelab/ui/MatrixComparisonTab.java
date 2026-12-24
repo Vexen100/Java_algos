@@ -43,6 +43,7 @@ final class MatrixComparisonTab extends JPanel {
     private List<MatrixMultiplicationTrace.Step> steps = List.of();
     private int stepIndex = -1;
 
+    // настройка пошагового сравнения
     MatrixComparisonTab() {
         super(new BorderLayout(8, 8));
         setBorder(BorderFactory.createEmptyBorder(12, 14, 12, 14));
@@ -54,6 +55,7 @@ final class MatrixComparisonTab extends JPanel {
         resetMatrices();
     }
 
+    // панель визуализации операций
     private JPanel createWalkthroughPanel() {
         JPanel panel = new JPanel(new BorderLayout(8, 8));
         panel.setOpaque(false);
@@ -82,6 +84,7 @@ final class MatrixComparisonTab extends JPanel {
         return panel;
     }
 
+    // панель замеров скорости
     private JPanel createBenchmarkPanel() {
         JPanel panel = new JPanel(new BorderLayout(6, 6));
         panel.setBorder(BorderFactory.createTitledBorder("Эксперимент: прогрев, 5 замеров на размер, медиана времени; >1× — блоки быстрее"));
@@ -99,6 +102,7 @@ final class MatrixComparisonTab extends JPanel {
         return panel;
     }
 
+    // генерация новых матриц
     private void resetMatrices() {
         Random random = new Random();
         for (int row = 0; row < SIZE; row++) {
@@ -110,6 +114,7 @@ final class MatrixComparisonTab extends JPanel {
         resetTrace();
     }
 
+    // сброс шагов выбранного алгоритма
     private void resetTrace() {
         boolean blocked = algorithm.getSelectedIndex() == 1;
         steps = MatrixMultiplicationTrace.steps(SIZE, SIZE, SIZE, blocked, BLOCK_SIZE);
@@ -117,6 +122,7 @@ final class MatrixComparisonTab extends JPanel {
         updateTrace();
     }
 
+    // пересчёт результата до текущего шага
     private void updateTrace() {
         double[][] c = new double[SIZE][SIZE];
         for (int index = 0; index <= stepIndex; index++) {
@@ -143,6 +149,7 @@ final class MatrixComparisonTab extends JPanel {
                 b[active.inner()][active.column()], c[active.row()][active.column()]));
     }
 
+    // запуск замеров в фоновом потоке
     private void runBenchmark() {
         benchmarkButton.setEnabled(false);
         benchmarkStatus.setText("Идут замеры…");

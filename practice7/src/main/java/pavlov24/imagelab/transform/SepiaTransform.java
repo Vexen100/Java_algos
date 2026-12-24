@@ -7,12 +7,14 @@ import java.util.Map;
 
 /** Пример творческого эффекта: смешивает исходные цвета с оттенком сепии. */
 public final class SepiaTransform extends AbstractImageTransform {
+    // настройка силы сепии
     public SepiaTransform() {
         super("creative", "Творческий эффект",
                 "Сепия как смешивание RGB-каналов. Ползунок задаёт долю эффекта.",
                 slider("amount", "Интенсивность сепии", 0, 1, 0.01, 1));
     }
 
+    // применение тёплого оттенка
     @Override public ImageData apply(ImageData source, Map<String, Double> parameters) {
         double amount = parameters.get("amount");
         ImageData result = ImageMatrices.newRgbImage(source.width(), source.height());
@@ -33,6 +35,7 @@ public final class SepiaTransform extends AbstractImageTransform {
         return result;
     }
 
+    // смешивание исходного цвета и сепии
     private int mix(int original, int sepia, double amount) {
         return ImageMatrices.clamp((int) Math.round(original * (1 - amount) + sepia * amount));
     }

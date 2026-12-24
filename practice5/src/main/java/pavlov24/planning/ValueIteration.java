@@ -15,6 +15,7 @@ public final class ValueIteration {
     private final double tolerance;
     private final int maxSweeps;
 
+    // настройка параметров планирования
     public ValueIteration(Maze maze, double gamma, double tolerance, int maxSweeps) {
         if (maze == null) throw new IllegalArgumentException("Лабиринт не должен быть null");
         if (gamma < 0.0 || gamma >= 1.0) {

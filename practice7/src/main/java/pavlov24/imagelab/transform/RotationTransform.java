@@ -6,12 +6,14 @@ import java.util.Map;
 
 /** Поворачивает изображение вокруг центра обратным преобразованием координат. */
 public final class RotationTransform extends AbstractImageTransform {
+    // настройка угла поворота
     public RotationTransform() {
         super("rotation", "Поворот",
                 "Обратное преобразование координат вокруг центра; билинейная интерполяция заполняет промежуточные позиции.",
                 slider("angle", "Угол поворота", -180, 180, 1, 0));
     }
 
+    // поворот вокруг центра изображения
     @Override public ImageData apply(ImageData source, Map<String, Double> parameters) {
         double angle = Math.toRadians(parameters.get("angle"));
         double cos = Math.cos(angle);

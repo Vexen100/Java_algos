@@ -28,11 +28,13 @@ public final class BreadthFirstSearch {
         queue.add(start);
         int visitedVertices = 0;
 
+        // обход вершин по слоям
         while (!queue.isEmpty()) {
             int current = queue.remove();
             visitedVertices++;
             if (current == goal) break;
 
+            // добавление непосещённых соседей
             graph.forEachOutgoing(current, (next, weight) -> {
                 if (!visited[next]) {
                     visited[next] = true;
@@ -47,6 +49,7 @@ public final class BreadthFirstSearch {
         return new BfsResult(reconstructPath(parent, start, goal), distances, visitedVertices);
     }
 
+    // восстановление пути по предкам
     private static int[] reconstructPath(int[] parent, int start, int goal) {
         int length = 1;
         for (int vertex = goal; vertex != start; vertex = parent[vertex]) length++;

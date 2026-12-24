@@ -18,6 +18,7 @@ public final class PulseEffect implements AnimationEffect {
     @Override public AnimationKind kind() { return AnimationKind.LOOP; }
     @Override public List<SliderSpec> parameters() { return PARAMETERS; }
 
+    // заготовка пульсации, не выбрана в задании
     @Override public ImageData render(ImageData source, double progress, Map<String, Double> parameters) {
         // TODO: используйте периодическую функцию от progress и параметр strength,
         // чтобы получить коэффициент яркости, затем примените его ко всем пикселям.

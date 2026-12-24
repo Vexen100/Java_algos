@@ -21,6 +21,7 @@ public final class NetworkWeightsPanel extends JPanel {
     private final WeightChangePanel changePanel;
     private NetworkWeights currentWeights;
 
+    // настройка отображения матриц весов
     public NetworkWeightsPanel() {
         super(new BorderLayout(8, 8));
         hiddenNeuronSelector = new JComboBox<>();
@@ -55,6 +56,7 @@ public final class NetworkWeightsPanel extends JPanel {
                 javax.swing.BorderFactory.createEmptyBorder(8, 8, 8, 8)));
     }
 
+    // обновление снимка весов и графика изменений
     public void setWeights(int epoch, NetworkWeights weights) {
         currentWeights = weights;
         double[][] outputMatrix = new double[weights.hiddenSize()][weights.outputSize()];
@@ -69,6 +71,7 @@ public final class NetworkWeightsPanel extends JPanel {
         updateInputHeatmap();
     }
 
+    // отображение весов выбранного нейрона
     private void updateInputHeatmap() {
         if (currentWeights == null) return;
         int hiddenNeuron = (Integer) hiddenNeuronSelector.getSelectedItem();

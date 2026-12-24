@@ -21,6 +21,7 @@ public final class DrawingPanel extends JPanel {
     private int previousColumn = -1;
     private int previousRow = -1;
 
+    // настройка сетки и событий мыши
     public DrawingPanel() {
         setPreferredSize(new Dimension(480, 480));
         setMinimumSize(new Dimension(320, 320));
@@ -53,18 +54,22 @@ public final class DrawingPanel extends JPanel {
         addMouseMotionListener(mouse);
     }
 
+    // передача изменений изображения
     public void setPixelsChangedListener(Consumer<double[]> listener) {
         pixelsChanged = listener == null ? ignored -> { } : listener;
     }
 
+    // копия нарисованных пикселей
     public double[] pixels() { return pixels.clone(); }
 
+    // очистка поля
     public void clear() {
         Arrays.fill(pixels, 0.0);
         repaint();
         pixelsChanged.accept(pixels());
     }
 
+    // заполнение клеток вдоль движения мыши
     private void drawLine(int x0, int y0, int x1, int y1) {
         int dx = Math.abs(x1 - x0), sx = x0 < x1 ? 1 : -1;
         int dy = -Math.abs(y1 - y0), sy = y0 < y1 ? 1 : -1;
@@ -78,6 +83,7 @@ public final class DrawingPanel extends JPanel {
         }
     }
 
+    // закрашивание одной клетки
     private void paintCell(int column, int row) {
         if (column < 0 || column >= ArrowSample.SIDE || row < 0 || row >= ArrowSample.SIDE) return;
         int index = row * ArrowSample.SIDE + column;
@@ -96,6 +102,7 @@ public final class DrawingPanel extends JPanel {
         return (int) ((long) y * ArrowSample.SIDE / Math.max(1, getHeight()));
     }
 
+    // отрисовка поля и сетки
     @Override
     protected void paintComponent(Graphics graphics) {
         super.paintComponent(graphics);

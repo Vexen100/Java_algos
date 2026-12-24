@@ -19,9 +19,13 @@ abstract class AbstractImageTransform implements ImageTransform {
         this.parameters = List.of(parameters);
     }
 
+    // идентификатор эффекта
     @Override public final String id() { return id; }
+    // название вкладки
     @Override public final String title() { return title; }
+    // описание преобразования
     @Override public final String description() { return description; }
+    // настройки ползунков
     @Override public final List<SliderSpec> parameters() { return parameters; }
 
     /** Короткая фабрика, чтобы декларация параметров читалась как список настроек. */

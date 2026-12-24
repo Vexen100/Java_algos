@@ -18,6 +18,7 @@ public final class AppearWaveEffect implements AnimationEffect {
     @Override public AnimationKind kind() { return AnimationKind.APPEAR; }
     @Override public List<SliderSpec> parameters() { return PARAMETERS; }
 
+    // построение кадра появления
     @Override public ImageData render(ImageData source, double progress, Map<String, Double> parameters) {
         // положение и ширина фронта волны
         double softness = parameters.get("softness");

@@ -25,12 +25,14 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
+// главное окно с вкладками обработки
 public final class ImageLabFrame extends JFrame {
     private final List<TransformTab> transformTabs = new ArrayList<>();
     private final List<AnimationTab> animationTabs = new ArrayList<>();
     private final JLabel imageInfo = new JLabel();
     private ImageData source = ImageData.from(demoImage());
 
+    // создание вкладок и кнопок
     public ImageLabFrame() {
         super("Матрицы и обработка изображений — лаборатория преподавателя");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -69,16 +71,19 @@ public final class ImageLabFrame extends JFrame {
         setLocationRelativeTo(null);
     }
 
+    // выбор и загрузка изображения
     private void openImage() {
         JFileChooser chooser = new JFileChooser();
         chooser.setFileFilter(new FileNameExtensionFilter("Изображения PNG, JPEG, GIF, BMP", "png", "jpg", "jpeg", "gif", "bmp"));
         if (chooser.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) return;
         File file = chooser.getSelectedFile();
         new SwingWorker<ImageData, Void>() {
+            // чтение файла в фоновом потоке
             protected ImageData doInBackground() throws Exception {
                 return ImageData.read(file.toPath());
             }
 
+            // передача загруженного изображения вкладкам
             protected void done() {
                 try {
                     setSource(get());
@@ -89,6 +94,7 @@ public final class ImageLabFrame extends JFrame {
         }.execute();
     }
 
+    // обновление общего изображения
     private void setSource(ImageData image) {
         source = image;
         imageInfo.setText(image.width() + " × " + image.height());
@@ -96,6 +102,7 @@ public final class ImageLabFrame extends JFrame {
         for (AnimationTab tab : animationTabs) tab.setSource(image);
     }
 
+    // создание демонстрационной картинки
     private static BufferedImage demoImage() {
         int w = 420, h = 300;
         BufferedImage image = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);

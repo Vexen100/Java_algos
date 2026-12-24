@@ -80,20 +80,25 @@ public final class DenseNeuralNetwork {
         }
 
         int batchSize = batch.size();
+        // накопители градиентов mini-batch
         BatchGradients gradients = new BatchGradients(inputSize, hiddenSize, outputSize);
 
         for (ArrowSample sample : batch) {
             double[] input = sample.pixels();
             if (input.length != inputSize) throw new IllegalArgumentException("Размер входа не совпадает с сетью");
 
+            // прямой проход
             double[] hidden = activateHidden(input);
             double[] probabilities = outputProbabilities(hidden);
             int correctClass = sample.direction().index();
+            // ошибка текущего примера
             gradients.addLoss(CategoricalCrossEntropy.loss(probabilities, correctClass));
+            // обратный проход и накопление градиентов
             Backpropagation.accumulateExample(input, hidden, probabilities, correctClass,
                     outputWeights, batchSize, gradients);
         }
 
+        // обновление весов после всего mini-batch
         applyUpdate(gradients, learningRate);
         return gradients.meanLoss(batchSize);
     }

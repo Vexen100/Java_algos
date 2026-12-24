@@ -18,12 +18,15 @@ public record ValueIterationResult(
         path = path.clone();
     }
 
+    // копия ценностей состояний
     @Override
     public double[] values() { return values.clone(); }
 
+    // копия выбранных действий
     @Override
     public Action[] policy() { return policy.clone(); }
 
+    // копия маршрута
     @Override
     public Position[] path() { return path.clone(); }
 

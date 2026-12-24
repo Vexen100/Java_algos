@@ -3,13 +3,16 @@ package pavlov24.core;
 import java.util.Arrays;
 import java.util.Random;
 
+// генерация связного лабиринта через dfs
 public class MazeGenerator {
 
+    // построение лабиринта по seed
     public static Maze generate(int logicalRows, int logicalColumns, long seed) {
         if (logicalRows <= 0 || logicalColumns <= 0 || (logicalRows == 1 && logicalColumns == 1)) {
             throw new IllegalArgumentException("Maze must contain at least two logical cells");
         }
 
+        // размер с учётом стен
         int height = 2 * logicalRows + 1;
         int width = 2 * logicalColumns + 1;
         char[][] grid = new char[height][width];
@@ -19,6 +22,7 @@ public class MazeGenerator {
         }
 
         boolean[][] visited = new boolean[height][width];
+        // стек логических клеток для возврата
         int[] stack = new int[logicalRows * logicalColumns];
         int stackSize = 0;
         Random random = new Random(seed);
@@ -27,6 +31,7 @@ public class MazeGenerator {
 
         stack[stackSize++] = 0;
 
+        // обход непосещённых соседей
         while (stackSize > 0) {
             int currentId = stack[stackSize - 1];
             int currentRow = currentId / logicalColumns;
@@ -46,11 +51,13 @@ public class MazeGenerator {
                 }
             }
 
+            // возврат при отсутствии соседей
             if (candidatesCount == 0) {
                 stackSize--;
                 continue;
             }
 
+            // случайный выбор соседней клетки
             int nextId = candidates[random.nextInt(candidatesCount)];
             int nextRow = nextId / logicalColumns;
             int nextColumn = nextId % logicalColumns;
@@ -59,11 +66,13 @@ public class MazeGenerator {
             int currentGridColumn = 2 * currentColumn + 1;
             int nextGridRow = 2 * nextRow + 1;
             int nextGridColumn = 2 * nextColumn + 1;
+            // открытие прохода между клетками
             grid[(currentGridRow + nextGridRow) / 2][(currentGridColumn + nextGridColumn) / 2] = '.';
             grid[nextGridRow][nextGridColumn] = '.';
             stack[stackSize++] = nextId;
         }
 
+        // начальная и конечная клетки
         grid[1][1] = 'S';
         grid[height - 2][width - 2] = 'G';
         String[] rows = new String[height];

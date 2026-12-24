@@ -12,6 +12,7 @@ import java.util.Random;
 public final class ArrowDatasetGenerator {
     private ArrowDatasetGenerator() { }
 
+    // создание обучающего и тестового наборов
     public static void main(String[] args) throws IOException {
         Path output = args.length > 0 ? Path.of(args[0]) : Path.of("data");
         int trainPerClass = args.length > 1 ? Integer.parseInt(args[1]) : 160;
@@ -24,6 +25,7 @@ public final class ArrowDatasetGenerator {
                 trainPerClass, testPerClass);
     }
 
+    // генерация примеров каждого направления
     public static List<ArrowSample> createDataset(int perClass, long seed) {
         if (perClass < 1) throw new IllegalArgumentException("Число примеров на класс должно быть положительным");
         Random random = new Random(seed);
@@ -34,6 +36,7 @@ public final class ArrowDatasetGenerator {
         return samples;
     }
 
+    // рисование стрелки с небольшими вариациями
     private static double[] draw(ArrowDirection direction, Random random) {
         double[] pixels = new double[ArrowSample.PIXEL_COUNT];
         double baseAngle = Math.atan2(direction.dy(), direction.dx());
@@ -70,6 +73,7 @@ public final class ArrowDatasetGenerator {
         return pixels;
     }
 
+    // проверка расстояния до отрезка стрелки
     private static boolean nearSegment(double x, double y, double ax, double ay,
                                        double bx, double by, double radius) {
         double dx = bx - ax, dy = by - ay;
@@ -81,6 +85,7 @@ public final class ArrowDatasetGenerator {
         return deltaX * deltaX + deltaY * deltaY <= radius * radius;
     }
 
+    // сохранение примеров в csv
     private static void writeCsv(Path path, List<ArrowSample> samples) throws IOException {
         try (BufferedWriter writer = Files.newBufferedWriter(path)) {
             writer.write("label");

@@ -14,6 +14,7 @@ import java.util.List;
 
 /** График L2-нормы изменения матриц W1 и W2 между эпохами. */
 public final class WeightChangePanel extends JPanel {
+    // величины изменений весов за эпоху
     private record Change(int epoch, double inputLayer, double outputLayer) { }
     private final List<Change> changes = new ArrayList<>();
     private NetworkWeights previous;
@@ -24,6 +25,7 @@ public final class WeightChangePanel extends JPanel {
         setBackground(Color.WHITE);
     }
 
+    // сравнение текущих и предыдущих весов
     public String addSnapshot(int epoch, NetworkWeights current) {
         if (previous != null) {
             double inputDelta = distance(current, previous, true);
@@ -39,6 +41,7 @@ public final class WeightChangePanel extends JPanel {
         return lastSummary;
     }
 
+    // отрисовка изменений весов
     @Override
     protected void paintComponent(Graphics graphics) {
         super.paintComponent(graphics);
@@ -73,6 +76,7 @@ public final class WeightChangePanel extends JPanel {
         g.dispose();
     }
 
+    // линия изменения весов слоя
     private void drawSeries(Graphics2D g, boolean inputLayer, int left, int top, int width,
                             int height, double max, Color color) {
         g.setColor(color);
@@ -107,6 +111,7 @@ public final class WeightChangePanel extends JPanel {
         g.drawString(second, secondX + 12, y);
     }
 
+    // расчёт нормы разности матриц весов
     private static double distance(NetworkWeights a, NetworkWeights b, boolean inputLayer) {
         double sum = 0.0;
         if (inputLayer) {

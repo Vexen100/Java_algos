@@ -4,5 +4,6 @@ package pavlov24.graph;
 @FunctionalInterface
 public interface EdgeConsumer {
 
+    // обработка одного ребра
     void accept(int to, long weight);
 }

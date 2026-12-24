@@ -43,6 +43,7 @@ public final class ArrowRecognitionFrame extends JFrame {
     private volatile boolean stopRequested;
     private int completedEpochs;
 
+    // создание главного окна
     public ArrowRecognitionFrame(ArrowRecognizer recognizer, ArrowDataset training, ArrowDataset testing) {
         super("Распознавание стрелок 16 × 16");
         this.recognizer = recognizer;
@@ -63,6 +64,7 @@ public final class ArrowRecognitionFrame extends JFrame {
         probabilityPanel.setProbabilities(recognizer.probabilities(drawingPanel.pixels()));
     }
 
+    // сборка вкладок приложения
     private void buildInterface() {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(900, 700));
@@ -77,6 +79,7 @@ public final class ArrowRecognitionFrame extends JFrame {
         setLocationRelativeTo(null);
     }
 
+    // вкладка рисования и распознавания
     private JPanel createRecognitionTab() {
         JPanel root = new JPanel(new BorderLayout(18, 14));
         root.setBorder(BorderFactory.createEmptyBorder(18, 20, 16, 20));
@@ -107,6 +110,7 @@ public final class ArrowRecognitionFrame extends JFrame {
         return root;
     }
 
+    // вкладка обучения и метрик
     private JPanel createTrainingTab() {
         JPanel root = new JPanel(new BorderLayout(10, 10));
         root.setBorder(BorderFactory.createEmptyBorder(14, 16, 14, 16));
@@ -136,6 +140,7 @@ public final class ArrowRecognitionFrame extends JFrame {
         return root;
     }
 
+    // начальные метрики до обучения
     private void initializeHistory() {
         ArrowMetrics trainMetrics = recognizer.evaluate(training);
         ArrowMetrics testMetrics = recognizer.evaluate(testing);
@@ -146,6 +151,7 @@ public final class ArrowRecognitionFrame extends JFrame {
         trainingStatus.setText(String.format("Эпоха 0 · test accuracy %.1f%%", testMetrics.accuracy() * 100.0));
     }
 
+    // обучение в фоновом потоке
     private void trainInBackground(int epochs) {
         stopRequested = false;
         int firstEpoch = completedEpochs + 1;
@@ -155,6 +161,7 @@ public final class ArrowRecognitionFrame extends JFrame {
         trainingStatus.setText("Обучение…");
 
         SwingWorker<Void, TrainingUpdate> worker = new SwingWorker<>() {
+            // обучение и оценка после каждой эпохи
             @Override
             protected Void doInBackground() {
                 for (int i = 0; i < epochs && !stopRequested; i++) {
@@ -168,6 +175,7 @@ public final class ArrowRecognitionFrame extends JFrame {
                 return null;
             }
 
+            // обновление графиков и весов
             @Override
             protected void process(List<TrainingUpdate> updates) {
                 for (TrainingUpdate update : updates) {
@@ -182,6 +190,7 @@ public final class ArrowRecognitionFrame extends JFrame {
                 probabilityPanel.setProbabilities(recognizer.probabilities(drawingPanel.pixels()));
             }
 
+            // завершение обучения и возврат управления
             @Override
             protected void done() {
                 oneEpochButton.setEnabled(true);

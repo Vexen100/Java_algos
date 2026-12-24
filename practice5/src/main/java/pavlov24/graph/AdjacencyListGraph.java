@@ -6,6 +6,7 @@ public final class AdjacencyListGraph implements Graph {
     private final AdjacencyListNode[] heads;
     private final boolean directed;
 
+    // создание графа с заданным числом вершин
     public AdjacencyListGraph(int vertexCount, boolean directed) {
         if (vertexCount < 0) throw new IllegalArgumentException("Число вершин не может быть отрицательным");
         this.heads = new AdjacencyListNode[vertexCount];
@@ -15,6 +16,7 @@ public final class AdjacencyListGraph implements Graph {
     @Override
     public int vertexCount() { return heads.length; }
 
+    // добавление ребра и обратного ребра при необходимости
     @Override
     public void addEdge(int from, int to, long weight) {
         checkVertex(from);
@@ -23,6 +25,7 @@ public final class AdjacencyListGraph implements Graph {
         if (!directed) heads[to] = new AdjacencyListNode(from, weight, heads[to]);
     }
 
+    // поиск ребра в списке соседей
     @Override
     public boolean containsEdge(int from, int to) {
         checkVertex(from);
@@ -33,6 +36,7 @@ public final class AdjacencyListGraph implements Graph {
         return false;
     }
 
+    // передача соседей обработчику
     @Override
     public void forEachOutgoing(int from, EdgeConsumer consumer) {
         checkVertex(from);
@@ -42,6 +46,7 @@ public final class AdjacencyListGraph implements Graph {
         }
     }
 
+    // проверка номера вершины
     private void checkVertex(int vertex) {
         if (vertex < 0 || vertex >= heads.length) {
             throw new IndexOutOfBoundsException("Номер вершины вне диапазона: " + vertex);

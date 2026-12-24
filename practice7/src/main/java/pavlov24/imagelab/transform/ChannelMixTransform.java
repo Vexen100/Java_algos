@@ -7,6 +7,7 @@ import java.util.Map;
 
 /** Независимо регулирует интенсивность красного, зелёного и синего каналов. */
 public final class ChannelMixTransform extends AbstractImageTransform {
+    // настройка трёх ползунков rgb
     public ChannelMixTransform() {
         super("channels", "Цветовые каналы",
                 "Ползунки задают интенсивность каждого RGB-канала. В положении 100% изображение сохраняет исходные цвета.",

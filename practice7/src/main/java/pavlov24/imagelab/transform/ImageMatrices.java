@@ -8,11 +8,13 @@ import java.awt.Color;
 final class ImageMatrices {
     private ImageMatrices() {}
 
+    // пустое изображение для результата
     static ImageData newRgbImage(int width, int height) { return ImageData.createRgb(width, height); }
 
     /** Ограничивает цветовой канал допустимым диапазоном 0…255. */
     static int clamp(int value) { return Math.max(0, Math.min(255, value)); }
 
+    // ограничение индекса границами матрицы
     static int clampIndex(int index, int size) { return Math.max(0, Math.min(size - 1, index)); }
 
     /** Строит матрицу усреднения: строка задаёт веса пикселей в окне вокруг текущей координаты. */
@@ -54,6 +56,7 @@ final class ImageMatrices {
         return new Color(red, green, blue).getRGB();
     }
 
+    // интерполяция одного цветового канала
     private static int interpolate(int topLeft, int topRight, int bottomLeft, int bottomRight, double x, double y) {
         double top = topLeft * (1 - x) + topRight * x;
         double bottom = bottomLeft * (1 - x) + bottomRight * x;

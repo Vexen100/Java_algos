@@ -7,6 +7,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+// проверка хранения рёбер и очереди
 class AdjacencyListGraphTest {
     @Test
     void directedGraphStoresWeightedOutgoingEdges() {

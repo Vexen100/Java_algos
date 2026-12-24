@@ -6,6 +6,7 @@ import java.util.List;
 public final class Transforms {
     private Transforms() {}
 
+    // список доступных преобразований
     public static List<ImageTransform> all() {
         return List.of(
                 new ChannelMixTransform(),

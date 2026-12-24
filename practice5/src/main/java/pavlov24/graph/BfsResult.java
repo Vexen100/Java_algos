@@ -7,9 +7,11 @@ public record BfsResult(int[] path, int[] distances, int visitedVertices) {
         distances = distances.clone();
     }
 
+    // копия найденного пути
     @Override
     public int[] path() { return path.clone(); }
 
+    // копия расстояний от старта
     @Override
     public int[] distances() { return distances.clone(); }
 

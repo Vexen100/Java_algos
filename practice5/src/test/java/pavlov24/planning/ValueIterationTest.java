@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+// проверка расчёта ценностей и политики
 class ValueIterationTest {
     @Test
     void convergesOnCorridorAndProducesOptimalRoute() {

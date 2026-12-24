@@ -1,13 +1,17 @@
 package pavlov24.core;
 
+// лабиринт и правила перемещения
 public class Maze implements Environment {
 
     private final String[] rows;
+    // номера проходимых клеток
     private final int[][] idAt;
+    // координаты по номеру состояния
     private final Position[] stateAt;
     private final Position start;
     private final Position goal;
 
+    // создание лабиринта из строк
     public Maze(String[] rows) {
         if (rows == null || rows.length == 0 || rows[0].isEmpty()) {
             throw new IllegalArgumentException("Maze must be not empty");
@@ -18,6 +22,7 @@ public class Maze implements Environment {
         this.idAt = new int[rows.length][width];
         Position foundStart = null;
         Position foundGoal = null;
+        // счётчик проходимых клеток
         int openCount = 0;
 
         for (int r = 0; r < rows.length; r++) {
@@ -56,6 +61,7 @@ public class Maze implements Environment {
             throw new IllegalArgumentException("Maze need goal");
         }
 
+        // обратное соответствие номеров и координат
         stateAt = new Position[openCount];
         for (int r = 0; r < rows.length; r++) {
             for (int c = 0; c < width; c++) {
@@ -69,43 +75,53 @@ public class Maze implements Environment {
         this.goal = foundGoal;
     }
 
+    // число строк лабиринта
     public int rowCount() {
         return rows.length;
     }
 
+    // число столбцов лабиринта
     public int columnCount() {
         return rows[0].length();
     }
 
+    // число доступных состояний
     public int stateCount() {
         return stateAt.length;
     }
 
+    // начальная клетка
     public Position start() {
         return start;
     }
 
+    // конечная клетка
     public Position goal() {
         return goal;
     }
 
+    // координаты состояния по номеру
     public Position stateAt(int id) {
         return stateAt[id];
     }
 
+    // номер состояния по координатам
     public int idOf(Position position) {
         return idAt[position.y()][position.x()];
     }
 
+    // проверка достижения цели
     @Override
     public boolean isTerminal(Position state) {
         return state.equals(goal);
     }
 
+    // копия строк для вывода
     public String[] toRows() {
         return rows.clone();
     }
 
+    // проверка доступности клетки
     public boolean isOpen(int x, int y) {
         return x > 0  && x < columnCount() && y > 0 && y < rowCount()
                 && idAt[y][x] >= 0;
@@ -130,6 +146,7 @@ public class Maze implements Environment {
     }
 
 
+    // копия списка доступных состояний
     public Position[] states() {
         return stateAt.clone();
     }

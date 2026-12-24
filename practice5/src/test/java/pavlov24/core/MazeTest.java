@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+// проверка устройства лабиринта и переходов
 class MazeTest {
     private Maze corridor() {
         return new Maze(new String[]{"#####", "#S.G#", "#####"});

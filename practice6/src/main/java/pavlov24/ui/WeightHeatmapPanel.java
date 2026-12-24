@@ -14,6 +14,7 @@ public final class WeightHeatmapPanel extends JPanel {
     private double[][] values;
     private String[] columnLabels;
 
+    // настройка тепловой карты весов
     public WeightHeatmapPanel(String title, int rows, int columns, String[] columnLabels) {
         this.title = title;
         values = new double[rows][columns];
@@ -22,12 +23,14 @@ public final class WeightHeatmapPanel extends JPanel {
         setToolTipText("");
     }
 
+    // обновление значений тепловой карты
     public void setValues(double[][] newValues, String[] labels) {
         values = copy(newValues);
         columnLabels = labels == null ? new String[0] : labels.clone();
         repaint();
     }
 
+    // отрисовка весов цветом
     @Override
     protected void paintComponent(Graphics graphics) {
         super.paintComponent(graphics);
@@ -72,6 +75,7 @@ public final class WeightHeatmapPanel extends JPanel {
         g.dispose();
     }
 
+    // значение веса под курсором
     @Override
     public String getToolTipText(MouseEvent event) {
         int rows = values.length, columns = rows == 0 ? 0 : values[0].length;
@@ -85,6 +89,7 @@ public final class WeightHeatmapPanel extends JPanel {
         return String.format("[%d, %d] вес = %.6f", row, column, values[row][column]);
     }
 
+    // цвет по знаку и величине веса
     private static Color weightColor(double value) {
         value = Math.max(-1.0, Math.min(1.0, value));
         Color neutral = new Color(245, 247, 250);

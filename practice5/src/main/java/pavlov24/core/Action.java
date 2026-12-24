@@ -1,5 +1,6 @@
 package pavlov24.core;
 
+// направления движения в лабиринте
 public enum Action {
 
     UP(0, -1),
@@ -16,10 +17,12 @@ public enum Action {
         this.dx = dx;
     }
 
+    // смещение по горизонтали
     public int dx() {
         return dx;
     }
 
+    // смещение по вертикали
     public int dy() {
         return dy;
     }

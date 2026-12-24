@@ -23,6 +23,7 @@ public final class ProbabilityPanel extends JPanel {
                 javax.swing.BorderFactory.createEmptyBorder(16, 16, 16, 16)));
     }
 
+    // обновление вероятностей и выбранного класса
     public void setProbabilities(double[] values) {
         if (values.length != ArrowDirection.values().length) {
             throw new IllegalArgumentException("Нужно четыре вероятности");
@@ -34,6 +35,7 @@ public final class ProbabilityPanel extends JPanel {
         repaint();
     }
 
+    // отрисовка вероятностей классов
     @Override
     protected void paintComponent(Graphics graphics) {
         super.paintComponent(graphics);

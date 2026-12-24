@@ -20,6 +20,7 @@ public final class CategoricalCrossEntropy {
      * @return значение cross-entropy; чем выше вероятность правильного класса, тем меньше loss
      */
     public static double loss(double[] probabilities, int correctClass) {
+        // ошибка правильного класса
         return -Math.log(Math.max(probabilities[correctClass], MIN_PROBABILITY));
     }
 

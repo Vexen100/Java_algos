@@ -10,6 +10,7 @@ import java.nio.charset.StandardCharsets;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+// проверка вывода лабиринта
 class MazePrinterTest {
     private final Maze maze = new Maze(new String[]{"#####", "#S.G#", "#####"});
 

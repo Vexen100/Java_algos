@@ -29,6 +29,7 @@ public final class MazePrinter {
         render(maze, onPath);
     }
 
+    // отрисовка клеток и маршрута
     private static void render(Maze maze, boolean[][] onPath) {
         if (maze == null) throw new IllegalArgumentException("Лабиринт не должен быть null");
         String[] rows = maze.toRows();

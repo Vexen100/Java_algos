@@ -28,6 +28,7 @@ final class TransformTab extends JPanel {
     private int revision;
     private SwingWorker<TransformComputation,Void> currentWorker;
 
+    // создание вкладки одного преобразования
     TransformTab(ImageTransform transform, ImageData source) {
         super(new BorderLayout(12,12)); this.transform=transform; this.source=source;
         setBorder(BorderFactory.createEmptyBorder(12,14,12,14)); setBackground(new Color(247,249,252));
@@ -41,7 +42,9 @@ final class TransformTab extends JPanel {
         footer.add(sliders,BorderLayout.CENTER); footer.add(status,BorderLayout.SOUTH);add(footer,BorderLayout.SOUTH);
         setSource(source);
     }
+    // обновление исходного изображения
     void setSource(ImageData source) { this.source=source;sourcePreview.setImage(source.toBufferedImage());recompute(); }
+    // создание ползунка по описанию
     private JPanel createSlider(SliderSpec spec) {
         JPanel panel=new JPanel(new BorderLayout(4,2));panel.setOpaque(false);
         JLabel label=new JLabel(); JSlider slider=new JSlider(0,ticks(spec),toTick(spec,spec.initialValue()));
@@ -53,8 +56,11 @@ final class TransformTab extends JPanel {
         updateLabel.run();slider.addChangeListener(e->{updateLabel.run();recompute();});
         panel.add(label,BorderLayout.NORTH);panel.add(slider,BorderLayout.CENTER);return panel;
     }
+    // число шагов ползунка
     private int ticks(SliderSpec s){return Math.max(1,(int)Math.round((s.max()-s.min())/s.step()));}
+    // перевод значения в номер шага
     private int toTick(SliderSpec s,double v){return (int)Math.round((v-s.min())/s.step());}
+    // перевод номера шага в значение
     private double fromTick(SliderSpec s,int tick){return Math.min(s.max(),s.min()+tick*s.step());}
     /** Запускает расчёт в фоне; номер запроса не позволяет старому расчёту заменить новый результат. */
     private void recompute() {
@@ -65,11 +71,13 @@ final class TransformTab extends JPanel {
         Map<String,Double> params=Map.copyOf(values);
         status.setText(transform.id().equals("matrix") ? "Вычисляется полное матричное размытие…" : "Вычисление…");
         currentWorker=new SwingWorker<>() {
+            // вычисление результата и времени
             protected TransformComputation doInBackground(){
                 long started=System.nanoTime();
                 ImageData result=transform.apply(input,params);
                 return new TransformComputation(result,System.nanoTime()-started);
             }
+            // показ актуального результата
             protected void done(){
                 if(request!=revision || isCancelled())return;
                 try {
@@ -87,6 +95,7 @@ final class TransformTab extends JPanel {
         };
         currentWorker.execute();
     }
+    // результат преобразования и время
     private record TransformComputation(ImageData image,long elapsedNanos) {}
     private JPanel previewColumn(String title,ImagePreview preview){JPanel p=new JPanel(new BorderLayout(4,4));p.setOpaque(false);JLabel label=new JLabel(title);label.setForeground(new Color(51,64,82));p.add(label,BorderLayout.NORTH);preview.setBorder(BorderFactory.createLineBorder(new Color(207,215,226)));p.add(preview,BorderLayout.CENTER);return p;}
 }

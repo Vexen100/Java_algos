@@ -12,6 +12,7 @@ import java.nio.file.Path;
 public final class ArrowRecognitionApp {
     private ArrowRecognitionApp() { }
 
+    // загрузка данных и запуск окна
     public static void main(String[] args) throws Exception {
         Path dataDirectory = args.length > 0 ? Path.of(args[0]) : Path.of("data");
         ArrowDataset training = ArrowDataset.loadCsv(dataDirectory.resolve("arrows-train.csv"));

@@ -136,6 +136,7 @@ public final class QLearningAgent {
         int successfulEpisodes = 0;
         long totalSteps = 0;
 
+        // новая попытка с сохранёнными q-оценками
         for (int episode = 0; episode < episodes; episode++) {
             Position state = start;
             double episodeReturn = 0.0;
@@ -143,6 +144,7 @@ public final class QLearningAgent {
             // Ограничение шагов гарантирует завершение даже при неудачных действиях.
             for (int step = 0; step < maxStepsPerEpisode && !environment.isTerminal(state); step++) {
                 int stateId = idOf(state);
+                // выбор действия по epsilon
                 int actionId = chooseAction(stateId);
                 Transition transition = environment.step(state, ACTIONS[actionId]);
                 if (transition == null || transition.nextState() == null) {
@@ -151,6 +153,7 @@ public final class QLearningAgent {
                 int nextId = idOf(transition.nextState());
                 // У терминального состояния нет будущего эпизода и будущей награды.
                 double futureValue = transition.terminal() ? 0.0 : max(qValues[nextId]);
+                // целевая оценка действия
                 double target = transition.reward() + gamma * futureValue;
 
                 // TD-обновление: исправляем оценку только выбранной пары (s, a).
@@ -160,6 +163,7 @@ public final class QLearningAgent {
                 totalSteps++;
                 state = transition.nextState();
 
+                // учёт успешного эпизода
                 if (transition.terminal()) {
                     successfulEpisodes++;
                     break;

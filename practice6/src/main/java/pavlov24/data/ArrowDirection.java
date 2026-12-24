@@ -19,11 +19,14 @@ public enum ArrowDirection {
         this.dy = dy;
     }
 
+    // индекс выхода сети
     public int index() { return index; }
+    // название направления для интерфейса
     public String russianName() { return russianName; }
     public double dx() { return dx; }
     public double dy() { return dy; }
 
+    // получение направления по номеру класса
     public static ArrowDirection fromIndex(int index) {
         for (ArrowDirection direction : values()) {
             if (direction.index == index) return direction;

@@ -12,6 +12,7 @@ final class MatrixView extends JPanel {
     private final Color activeColor;
     private final Color blockColor;
 
+    // настройка отображения матрицы
     MatrixView(String title, Color activeColor, Color blockColor) {
         super(new GridLayout(1, 1));
         this.title = title;
@@ -20,6 +21,7 @@ final class MatrixView extends JPanel {
         setOpaque(false);
     }
 
+    // показ элементов и активного блока
     void show(double[][] values, int activeRow, int activeColumn, int blockRow, int blockColumn, int blockSize) {
         removeAll();
         JPanel content = new JPanel(new java.awt.BorderLayout(4, 4));

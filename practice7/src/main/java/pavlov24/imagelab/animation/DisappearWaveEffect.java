@@ -18,6 +18,7 @@ public final class DisappearWaveEffect implements AnimationEffect {
     @Override public AnimationKind kind() { return AnimationKind.DISAPPEAR; }
     @Override public List<SliderSpec> parameters() { return PARAMETERS; }
 
+    // заготовка исчезновения, не выбрана в задании
     @Override public ImageData render(ImageData source, double progress, Map<String, Double> parameters) {
         // TODO: реализуйте волну исчезновения. Можно использовать маску появления
         // и вычислять видимость как 1 - mask.

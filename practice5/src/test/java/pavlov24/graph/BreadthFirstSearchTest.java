@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+// проверка поиска кратчайшего пути
 class BreadthFirstSearchTest {
     @Test
     void findsShortestPathAndDistancesInUnweightedGraph() {

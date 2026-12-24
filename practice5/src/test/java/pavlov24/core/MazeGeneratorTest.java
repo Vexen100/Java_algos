@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+// проверка генерации лабиринтов
 class MazeGeneratorTest {
     @Test
     void sameSeedProducesSameMazeAndRequestedDimensions() {
